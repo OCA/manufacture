@@ -11,6 +11,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestMrpSubcontractingSkipNoNegative(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -32,7 +34,6 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
         cls.subcontractor_partner1 = cls.env["res.partner"].create(
             {
                 "name": "Subcontractor 1",
-                "company_type": "company",
                 "property_stock_subcontractor": cls.subcontractor_location.id,
             }
         )
@@ -49,7 +50,7 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
             {
                 "product_tmpl_id": cls.finished.product_tmpl_id.id,
                 "product_id": cls.finished.id,
-                "product_uom_id": cls.finished.uom_id.id,
+                "uom_id": cls.finished.uom_id.id,
                 "type": "subcontract",
                 "subcontractor_ids": [
                     Command.set([cls.subcontractor_partner1.id]),
@@ -58,14 +59,14 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
                     Command.create(
                         {
                             "product_id": cls.comp1.id,
-                            "product_uom_id": cls.comp1.uom_id.id,
+                            "uom_id": cls.comp1.uom_id.id,
                             "product_qty": 1.0,
                         }
                     ),
                     Command.create(
                         {
                             "product_id": cls.comp2.id,
-                            "product_uom_id": cls.comp2.uom_id.id,
+                            "uom_id": cls.comp2.uom_id.id,
                             "product_qty": 1.0,
                         }
                     ),
@@ -134,7 +135,7 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
             {
                 "picking_id": self.subcontracting_receipt.id,
                 "product_id": another_product.id,
-                "product_uom": another_product.uom_id.id,
+                "uom_id": another_product.uom_id.id,
                 "product_uom_qty": 1.0,
                 "location_id": self.subcontracting_receipt.location_id.id,
                 "location_dest_id": self.subcontracting_receipt.location_dest_id.id,
@@ -167,7 +168,7 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
             {
                 "picking_id": self.subcontracting_receipt.id,
                 "product_id": another_product.id,
-                "product_uom": another_product.uom_id.id,
+                "uom_id": another_product.uom_id.id,
                 "product_uom_qty": 1,
                 "location_id": self.subcontracting_receipt.location_id.id,
                 "location_dest_id": self.subcontracting_receipt.location_dest_id.id,
