@@ -8,7 +8,7 @@ WORKORDER_FIELDS = {
     "bom_id",
     "product_id",
     "product_qty",
-    "product_uom_id",
+    "uom_id",
     "never_product_template_attribute_value_ids",
 }
 
@@ -29,7 +29,7 @@ class MrpProduction(models.Model):
         "bom_id",
         "product_id",
         "product_qty",
-        "product_uom_id",
+        "uom_id",
         "never_product_template_attribute_value_ids",
     )
     def _compute_workorder_ids(self):

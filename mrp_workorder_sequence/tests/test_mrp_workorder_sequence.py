@@ -10,12 +10,14 @@ from ..hooks import post_init_hook
 
 
 class TestMrpWorkorderSequence(TestMrpCommon):
+    _test_user_groups = ("mrp.group_mrp_manager",)
+
     @classmethod
     def _create_bom(self):
         return self.env["mrp.bom"].create(
             {
                 "product_tmpl_id": self.product_7_template.id,
-                "product_uom_id": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_qty": 4.0,
                 "type": "normal",
                 "operation_ids": [
@@ -54,14 +56,14 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                     Command.create(
                         {
                             "product_id": self.product_1.id,
-                            "product_uom_id": self.product_1.uom_id.id,
+                            "uom_id": self.product_1.uom_id.id,
                             "product_qty": 1,
                         }
                     ),
                     Command.create(
                         {
                             "product_id": self.product_2.id,
-                            "product_uom_id": self.product_2.uom_id.id,
+                            "uom_id": self.product_2.uom_id.id,
                             "product_qty": 1,
                             "bom_product_template_attribute_value_ids": [
                                 Command.link(self.product_7_attr1_v1.id)
@@ -71,7 +73,7 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                     Command.create(
                         {
                             "product_id": self.product_3.id,
-                            "product_uom_id": self.product_3.uom_id.id,
+                            "uom_id": self.product_3.uom_id.id,
                             "product_qty": 1,
                             "bom_product_template_attribute_value_ids": [
                                 Command.link(self.product_7_attr1_v2.id)
@@ -165,25 +167,25 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                 "name": "Extra WO 1.1",
                 "production_id": first_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             },
             {
                 "name": "Extra WO 1.2",
                 "production_id": first_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             },
             {
                 "name": "Extra WO 2.1",
                 "production_id": second_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             },
             {
                 "name": "Extra WO 2.2",
                 "production_id": second_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
                 "sequence": 6,
             },
             {
@@ -191,13 +193,13 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                 "production_id": third_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
                 "sequence": 4,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             },
             {
                 "name": "Extra WO 3.2",
                 "production_id": third_mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             },
         ]
         created_wos = self.env["mrp.workorder"].create(create_values)
@@ -219,7 +221,7 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                 "name": "Extra operation",
                 "production_id": mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             }
         )
         workorders = mrp_order.workorder_ids.sorted("id")
@@ -239,7 +241,7 @@ class TestMrpWorkorderSequence(TestMrpCommon):
                 "name": name,
                 "production_id": mrp_order.id,
                 "workcenter_id": self.workcenter_1.id,
-                "product_uom_id": self.product_7_1.uom_id.id,
+                "uom_id": self.product_7_1.uom_id.id,
             }
         )
 
@@ -268,7 +270,7 @@ class TestMrpWorkorderSequence(TestMrpCommon):
         bom_2 = self.env["mrp.bom"].create(
             {
                 "product_tmpl_id": self.product_7_template.id,
-                "product_uom_id": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "product_qty": 1.0,
                 "sequence": 100,
                 "operation_ids": [
