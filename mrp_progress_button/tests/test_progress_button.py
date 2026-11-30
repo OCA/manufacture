@@ -13,6 +13,8 @@ class TestProgressButton(TransactionCase):
         self.production_model = self.env["mrp.production"]
         self.bom_model = self.env["mrp.bom"]
         self.manufacture_route = self.env.ref("mrp.route_warehouse0_manufacture")
+        # Not product_selectable by default since 20.0
+        self.manufacture_route.product_selectable = True
         self.uom_unit = self.env.ref("uom.product_uom_unit")
 
         self.product_manuf = self.env["product.product"].create(
@@ -43,7 +45,7 @@ class TestProgressButton(TransactionCase):
                             {
                                 "product_id": self.product_raw_material.id,
                                 "product_qty": 1,
-                                "product_uom_id": self.uom_unit.id,
+                                "uom_id": self.uom_unit.id,
                             },
                         ),
                     ]
@@ -78,7 +80,7 @@ class TestProgressButton(TransactionCase):
             {
                 "product_id": self.product_manuf.id,
                 "product_qty": 1,
-                "product_uom_id": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "bom_id": self.bom.id,
             }
         )
@@ -133,14 +135,16 @@ class TestProgressButton(TransactionCase):
         self.assertEqual(production.state, "progress")
         self.assertTrue(production.date_started)
 
-    def test_07_qty_producing_sets_date_started(self):
+    def test_07_qty_producing_does_not_set_date_started(self):
+        # Since 20.0, a producing quantity alone no longer moves the MO to
+        # progress, so it must not set the start date either.
         self.bom.product_qty = 2
         production = self._create_production()
         production.product_qty = 2
         production.action_confirm()
         production.qty_producing = 1
-        self.assertEqual(production.state, "progress")
-        self.assertTrue(production.date_started)
+        self.assertEqual(production.state, "confirmed")
+        self.assertFalse(production.date_started)
 
     def test_08_picked_component_sets_date_started(self):
         production = self._create_production()
