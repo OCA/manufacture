@@ -1,6 +1,7 @@
 # Copyright 2017-18 ForgeFlow S.L.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from odoo import Command
 from odoo.tests.common import TransactionCase
 
 
@@ -24,9 +25,25 @@ class MrpProductionCase(TransactionCase):
             {"name": "Bin 1", "location_id": self.loc_stock.id, "usage": "internal"}
         )
 
-        self.product1 = self.env.ref("mrp.product_product_computer_desk")
-        self.product1.categ_id = self.category
-        self.bom1 = self.env.ref("mrp.mrp_bom_desk")
+        self.product1 = self.env["product.product"].create(
+            {
+                "name": "Desk",
+                "is_storable": True,
+                "categ_id": self.category.id,
+            }
+        )
+        self.component = self.env["product.product"].create(
+            {"name": "Desk Component", "is_storable": True}
+        )
+        self.bom1 = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": self.product1.product_tmpl_id.id,
+                "product_qty": 1,
+                "bom_line_ids": [
+                    Command.create({"product_id": self.component.id, "product_qty": 1})
+                ],
+            }
+        )
 
         self.putaway_strategy = self.env["stock.putaway.rule"].create(
             {
