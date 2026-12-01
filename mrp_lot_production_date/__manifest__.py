@@ -2,15 +2,15 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 {
     "name": "MRP Lot Production Date",
-    "Summary": "Set a production date automatically on produced lots/SN.",
-    "version": "18.0.1.0.0",
+    "summary": "Set a production date automatically on produced lots/SN.",
+    "version": "19.0.1.0.0",
     "author": "Camptocamp, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/manufacture",
     "category": "Manufacturing",
     "depends": [
         # core
         "mrp",
-        # OCA/stock-logistics-workflow
+        # OCA/product-attribute
         "stock_lot_production_date",
     ],
     "installable": True,

@@ -9,7 +9,7 @@ class MrpProduction(models.Model):
 
     def _post_inventory(self, cancel_backorder=False):
         res = super()._post_inventory(cancel_backorder=cancel_backorder)
-        for order in self:
-            if order.lot_producing_id and not order.lot_producing_id.production_date:
-                order.lot_producing_id.production_date = fields.Datetime.now()
+        lots = self.lot_producing_ids.filtered(lambda lot: not lot.production_date)
+        if lots:
+            lots.write({"production_date": fields.Datetime.now()})
         return res
