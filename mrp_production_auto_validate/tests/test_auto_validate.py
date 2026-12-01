@@ -339,6 +339,27 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
             self.assertTrue(order.handle_mark_done_result({"res_model": "res.partner"}))
         self.assertIn("'res.partner' wizard is not supported", logs.output[0])
 
+    def test_auto_validate_backorder(self):
+        """The backorder wizard bypasses the quantity restriction of the BoM."""
+        self.product_template.tracking = "none"
+        self.bom.product_qty = 2
+        order = self._create_manufacturing_order(self.bom, product_qty=2)
+        order.action_confirm()
+        with Form(order) as form:
+            form.qty_producing = 1
+        action = order.button_mark_done()
+        self.assertEqual(action["res_model"], "mrp.production.backorder")
+        order.handle_mark_done_result(action)
+        self.assertEqual(order.state, "done")
+        self.assertEqual(order.qty_produced, 1)
+        backorder = self.env["mrp.production"].search(
+            [
+                ("product_id", "=", order.product_id.id),
+                ("id", "!=", order.id),
+            ]
+        )
+        self.assertEqual(backorder.product_qty, 1)
+
     def test_auto_validate_skip_immediate(self):
         """The 'skip_immediate' key of the transfer is not given to the MO."""
         order = self._create_manufacturing_order(self.bom)
@@ -373,3 +394,28 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
         self.assertFalse(picking._get_manufacturing_orders())
         self._validate_picking(picking)
         self.assertEqual(picking.state, "done")
+
+    def test_backorder_wizard(self):
+        """A backorder created from the wizard keeps its own quantity."""
+        self.product_template.tracking = "none"
+        self.bom.product_qty = 2
+        order = self._create_manufacturing_order(self.bom, product_qty=2)
+        order.action_confirm()
+        with Form(order) as form:
+            form.qty_producing = 1
+        action = order.button_mark_done()
+        wiz = Form(
+            self.env["mrp.production.backorder"].with_context(**action["context"])
+        ).save()
+        wiz.action_backorder()
+        # what happens at the end of the request
+        self.env.flush_all()
+        self.assertEqual(order.state, "done")
+        backorder = self.env["mrp.production"].search(
+            [
+                ("product_id", "=", order.product_id.id),
+                ("id", "!=", order.id),
+            ]
+        )
+        self.assertEqual(backorder.product_qty, 1)
+        self.assertEqual(backorder.state, "confirmed")
