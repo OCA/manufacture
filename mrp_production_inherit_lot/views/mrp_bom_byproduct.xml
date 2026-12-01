@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="mrp.mrp_bom_form_view" />
         <field name="arch" type="xml">
             <xpath
-                expr="//field[@name='byproduct_ids']/list//field[@name='product_uom_id']"
+                expr="//field[@name='byproduct_ids']/list//field[@name='uom_id']"
                 position="after"
             >
                 <field name="inherit_lot" />

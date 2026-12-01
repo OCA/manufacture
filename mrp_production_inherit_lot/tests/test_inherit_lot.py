@@ -135,7 +135,7 @@ class TestInheritLot(TransactionCase):
 
     def _create_untracked_byproduct_production(self):
         untracked_product = self.env["product.product"].create(
-            {"name": "Untracked Sub Product", "is_storable": True, "tracking": "none"}
+            {"name": "Untracked Sub Product", "is_storable": True}
         )
         bom = self.env["mrp.bom"].create(
             {
@@ -266,13 +266,13 @@ class TestInheritLot(TransactionCase):
         self.assertEqual(byproduct_lot.company_id, company_b)
 
     def test_multicompany_reuse_same_company_lot(self):
-        company_b, existing_lot, byproduct_lot = self._create_multicompany_production(
+        _company_b, existing_lot, byproduct_lot = self._create_multicompany_production(
             lambda company_b: company_b
         )
         self.assertEqual(byproduct_lot, existing_lot)
 
     def test_multicompany_reuse_shared_lot(self):
-        company_b, existing_lot, byproduct_lot = self._create_multicompany_production(
+        _company_b, existing_lot, byproduct_lot = self._create_multicompany_production(
             lambda company_b: self.env["res.company"]
         )
         self.assertEqual(byproduct_lot, existing_lot)

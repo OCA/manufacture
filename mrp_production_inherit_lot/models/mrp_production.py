@@ -23,7 +23,7 @@ class MrpProduction(models.Model):
         return action
 
     def _generate_byproduct_lot(self, byproduct):
-        if byproduct.product_id.tracking == "none":
+        if not byproduct.product_id.tracking:
             return self.env["stock.lot"]
         self.lot_producing_ids.ensure_one()
         lot = self.env["stock.lot"].search(
