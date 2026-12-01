@@ -4,7 +4,7 @@
 {
     "name": "MRP BoM Hierarchy",
     "summary": "Make it easy to navigate through BoM hierarchy.",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "ForgeFlow, Odoo Community Association (OCA)",
     "contributors": "Grap",
     "category": "Manufacturing",

@@ -52,13 +52,13 @@ class TestBomHierarchy(TransactionCase):
         self.assertEqual(res, self.bom_a)
         res = self.bom_obj.search([("has_child", "!=", True)])
         self.assertIn(self.bom_b, res)
-        res = self.bom_obj.search([("has_child", "=", "False")])
+        res = self.bom_obj.search([("has_child", "=", False)])
         self.assertIn(self.bom_b, res)
 
     def test_03_search_has_parent(self):
         res = self.bom_obj.search([("has_parent", "=", True)])
         self.assertEqual(res, self.bom_b)
-        res = self.bom_obj.search([("has_parent", "=", "True")])
+        res = self.bom_obj.search([("has_parent", "!=", False)])
         self.assertEqual(res, self.bom_b)
 
     def test_04_product_has_other_bom(self):
