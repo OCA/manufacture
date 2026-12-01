@@ -1,0 +1,1 @@
+odoo-addon-stock_no_negative @ git+https://github.com/OCA/stock-logistics-workflow@refs/pull/2487/head#subdirectory=stock_no_negative
