@@ -126,7 +126,7 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
         self._validate_picking(picking)
         self.assertEqual(picking.state, "done")
         self.assertEqual(order.state, "done")
-        self.assertTrue(order.lot_producing_id)
+        self.assertTrue(order.lot_producing_ids)
 
     def test_auto_validate_two_qty_to_produce(self):
         """Auto-validation of MO with components for 2 finished product."""
@@ -140,7 +140,7 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
         self._validate_picking(picking)
         self.assertEqual(picking.state, "done")
         self.assertEqual(order.state, "done")
-        self.assertTrue(order.lot_producing_id)
+        self.assertTrue(order.lot_producing_ids)
 
     def test_auto_validate_with_not_enough_components(self):
         """MO not validated: not enough components to produce 1 finished product."""
@@ -197,9 +197,9 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
         self.assertTrue(any("increased" in m.body for m in created_mos.message_ids))
 
     def test_double_procurement_same_group(self):
-        """Check multiple procurements with same group.
+        """Check multiple procurements with same references.
 
-        When running multiple procurements with the same group the system
+        When running multiple procurements with the same references the system
         will try to add to existing procurements (cf. `_run_manufacture`)
         The check on auto validate will not allow that.
         A new mo should be created.
@@ -211,9 +211,9 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
             [("id", "not in", existing_mos.ids)]
         )
         self.assertTrue(created_mos_1)
-        self.env["procurement.group"].run(
+        self.env["stock.rule"].run(
             [
-                self.env["procurement.group"].Procurement(
+                self.env["stock.rule"].Procurement(
                     self.product_template.product_variant_id,
                     1,
                     self.uom_unit,
@@ -225,7 +225,7 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
                         "warehouse_id": self.wh,
                         "route_ids": self.manufacture_route,
                         "date_planned": fields.Datetime.now(),
-                        "group_id": created_mos_1.procurement_group_id,
+                        "reference_ids": created_mos_1.reference_ids,
                     },
                 )
             ]

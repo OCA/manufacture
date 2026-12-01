@@ -61,20 +61,22 @@ class MrpProduction(models.Model):
 
     def _auto_validate_after_picking(self):
         self.ensure_one()
-        if self.state == "progress":
-            # If the MO is already in progress, we want to call the immediate
-            # wizard to handle lot/serial number automatically (if any).
-            action = self._action_generate_immediate_wizard()
-            self._handle_wiz_mrp_immediate_production(action)
         res = self.button_mark_done()
-        if res is True:
-            return True
-        res = self.handle_mark_done_result(res)
-        # Each call might return a new wizard, loop until we satisfy all of them
-        while isinstance(res, dict):
+        # Each call might return a new wizard (or generate the lot/serial number
+        # of the finished product and return nothing), loop until the MO is done.
+        # The number of iterations is limited to avoid any infinite loop.
+        for __ in range(10):
+            if res is True or self.state in ("done", "cancel"):
+                return True
             res = self.handle_mark_done_result(res)
+        _logger.warning("%s could not be validated automatically", self.display_name)
+        return False
 
     def handle_mark_done_result(self, res):
+        if not isinstance(res, dict) or not res.get("res_model"):
+            # The lot/serial number of the finished product has been generated,
+            # or a wizard has been processed: try again to mark the MO as done.
+            return self.button_mark_done()
         if res["res_model"] == "mrp.production":
             # MO has been processed and returned an action to open a backorder
             return True
@@ -85,13 +87,13 @@ class MrpProduction(models.Model):
             return True
         return handler(res)
 
-    def _handle_wiz_mrp_batch_produce(self, action):
+    def _handle_wiz_mrp_production_serials(self, action):
         wiz_model = self.env[action["res_model"]].with_context(
             **action.get("context", {})
         )
         wiz = wiz_model.create({})
-        wiz.action_generate_production_text()
-        return wiz.action_done()
+        wiz.action_generate_serial_numbers()
+        return wiz.action_apply()
 
     def _handle_wiz_mrp_production_backorder(self, action):
         wiz_model = self.env[action["res_model"]].with_context(
