@@ -1,7 +1,7 @@
 # Copyright 2022 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests import Form
 
@@ -16,17 +16,47 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
         # "pick components" transfer operation
         cls.wh = cls.env.ref("stock.warehouse0")
         cls.wh.manufacture_steps = "pbm"
+        cls.uom_unit = cls.env.ref("uom.product_uom_unit")
         # Configure the product to be replenished through manufacture route
-        cls.product_template = cls.env.ref(
-            "mrp.product_product_computer_desk_head_product_template"
-        )
         cls.manufacture_route = cls.env.ref("mrp.route_warehouse0_manufacture")
-        cls.product_template.route_ids = [(6, 0, [cls.manufacture_route.id])]
+        cls.product_template = cls.env["product.template"].create(
+            {
+                "name": "Table Top",
+                "is_storable": True,
+                "tracking": "serial",
+                "uom_id": cls.uom_unit.id,
+                "route_ids": [Command.set(cls.manufacture_route.ids)],
+            }
+        )
+        cls.component = cls.env["product.product"].create(
+            {
+                "name": "Wood Panel",
+                "is_storable": True,
+                "uom_id": cls.uom_unit.id,
+            }
+        )
+        cls.env["stock.quant"]._update_available_quantity(
+            cls.component, cls.wh.lot_stock_id, 50
+        )
         # Configure the BoM to auto-validate manufacturing orders
         # NOTE: to ease tests we take a BoM with only one component
-        cls.bom = cls.env.ref("mrp.mrp_bom_table_top")  # Tracked by S/N
-        cls.bom.mo_auto_validation = True
-        cls.uom_unit = cls.env.ref("uom.product_uom_unit")
+        cls.bom = cls.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": cls.product_template.id,
+                "product_uom_id": cls.uom_unit.id,
+                "product_qty": 1,
+                "mo_auto_validation": True,
+                "bom_line_ids": [
+                    Command.create(
+                        {
+                            "product_id": cls.component.id,
+                            "product_qty": 2,
+                            "product_uom_id": cls.uom_unit.id,
+                        }
+                    )
+                ],
+            }
+        )
 
     @classmethod
     def _replenish_product(cls, product, product_qty=1, product_uom=None):
