@@ -92,3 +92,33 @@ class MrpProductionCase(TransactionCase):
                 self.bin_loc_stock,
                 "Putaway strategy hasn't been applied.",
             )
+        self.assertEqual(mo.location_dest_id, self.bin_loc_stock)
+        self.assertTrue(
+            mo.message_ids.filtered(lambda m: "Applied Putaway strategy" in str(m.body))
+        )
+
+    def test_putaway_strategy_02_no_rule(self):
+        """Without a putaway rule for the product, the destination is kept."""
+        product2 = self.env["product.product"].create(
+            {"name": "Chair", "is_storable": True}
+        )
+        bom2 = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": product2.product_tmpl_id.id,
+                "product_qty": 1,
+                "bom_line_ids": [
+                    Command.create({"product_id": self.component.id, "product_qty": 1})
+                ],
+            }
+        )
+        mo = self._create_mo(
+            product=product2,
+            bom=bom2,
+            src_loc=self.loc_stock,
+            dest_loc=self.loc_stock,
+        )
+        self.assertEqual(mo.location_dest_id, self.loc_stock)
+        self.assertEqual(mo.move_finished_ids.location_dest_id, self.loc_stock)
+        self.assertFalse(
+            mo.message_ids.filtered(lambda m: "Applied Putaway strategy" in str(m.body))
+        )
