@@ -1,6 +1,7 @@
 # Copyright 2026 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
+from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase
 
 
@@ -150,3 +151,89 @@ class TestBomHierarchy(TransactionCase):
         # (unlike child/parent actions, domain is always set here)
         res = self.bom_a.action_open_product_other_bom_tree_view()
         self.assertEqual(res["domain"], [("id", "in", [])])
+
+    def test_08_variant_boms(self):
+        # two BoMs for the same variant
+        bom_v1 = self.bom_obj.create(
+            {
+                "product_tmpl_id": self.product_a.product_tmpl_id.id,
+                "product_id": self.product_a.id,
+            }
+        )
+        bom_v2 = self.bom_obj.create(
+            {
+                "product_tmpl_id": self.product_a.product_tmpl_id.id,
+                "product_id": self.product_a.id,
+            }
+        )
+        (bom_v1 | bom_v2).invalidate_recordset(["product_has_other_bom"])
+        self.assertTrue(bom_v1.product_has_other_bom)
+        res = bom_v1.action_open_product_other_bom_tree_view()
+        self.assertEqual(res["domain"], [("id", "in", bom_v2.ids)])
+        self.assertEqual(
+            res["context"],
+            {
+                "default_product_id": self.product_a.id,
+                "default_product_tmpl_id": self.product_a.product_tmpl_id.id,
+            },
+        )
+
+    def test_09_search_methods_values(self):
+        # values given as strings are accepted
+        self.assertEqual(
+            self.bom_obj._search_has_child("=", "True"),
+            self.bom_obj._search_has_child("=", True),
+        )
+        self.assertEqual(
+            self.bom_obj._search_has_child("=", "False"),
+            self.bom_obj._search_has_child("=", False),
+        )
+        self.assertEqual(
+            self.bom_obj._search_has_parent("=", "True"),
+            self.bom_obj._search_has_parent("=", True),
+        )
+        self.assertEqual(
+            self.bom_obj._search_has_parent("!=", "False"),
+            self.bom_obj._search_has_parent("!=", False),
+        )
+        for search in (
+            self.bom_obj._search_has_child,
+            self.bom_obj._search_has_parent,
+        ):
+            with self.assertRaises(UserError):
+                search("in", [True])
+            with self.assertRaises(UserError):
+                search("=", "yes")
+
+    def test_10_bom_line_without_child_bom(self):
+        product_f = self.env["product.product"].create(
+            {"name": "TEST F", "type": "consu"}
+        )
+        line_f = self.bom_line_obj.create(
+            {
+                "product_id": product_f.id,
+                "bom_id": self.bom_a.id,
+                "product_qty": 1.0,
+            }
+        )
+        res = line_f.action_open_product_bom_tree_view()
+        self.assertEqual(res["domain"], "[('id', 'in', [])]")
+        self.assertFalse(res.get("res_id"))
+
+    def test_11_bom_line_find_filters(self):
+        with self.assertRaises(UserError):
+            self.bom_line_obj._bom_line_find()
+        warehouse = self.env["stock.warehouse"].search(
+            [("company_id", "=", self.env.company.id)], limit=1
+        )
+        line = self.bom_line_obj._bom_line_find(
+            product_tmpl=self.product_b.product_tmpl_id,
+            picking_type=warehouse.manu_type_id,
+            company_id=self.env.company.id,
+            bom_type="normal",
+        )
+        self.assertEqual(line.bom_id, self.bom_a)
+        line = self.bom_line_obj._bom_line_find(
+            product=self.product_b, bom_type="phantom"
+        )
+        self.assertFalse(line)
