@@ -264,3 +264,112 @@ class TestManufacturingOrderAutoValidate(BaseCommon):
             [("id", "not in", (existing_mos | created_mos_1).ids)]
         )
         self.assertTrue(created_mos_1 != created_mos_2)
+
+    def test_onchange_type(self):
+        bom = self.env["mrp.bom"].new(
+            {
+                "product_tmpl_id": self.product_template.id,
+                "type": "normal",
+                "mo_auto_validation": True,
+            }
+        )
+        bom.onchange_type_auto_validation()
+        self.assertTrue(bom.mo_auto_validation)
+        bom.type = "phantom"
+        bom.onchange_type_auto_validation()
+        self.assertFalse(bom.mo_auto_validation)
+
+    def test_order_without_bom(self):
+        order = self.env["mrp.production"].create(
+            {"product_id": self.component.id, "product_qty": 3}
+        )
+        self.assertFalse(order.bom_id)
+        self.assertFalse(order.auto_validate)
+
+    def test_replenishment_without_auto_validation(self):
+        """Quantities are not adapted when the BoM is not auto-validated."""
+        self.bom.mo_auto_validation = False
+        existing_mos = self.env["mrp.production"].search([])
+        self._replenish_product(self.product_template.product_variant_id, product_qty=3)
+        created_mos = self.env["mrp.production"].search(
+            [("id", "not in", existing_mos.ids)]
+        )
+        self.assertEqual(len(created_mos), 1)
+        self.assertEqual(created_mos.product_qty, 3)
+
+    def test_adapt_values_qty_for_auto_validation(self):
+        uom_dozen = self.env.ref("uom.product_uom_dozen")
+        bom_no_auto = self.bom.copy({"mo_auto_validation": False})
+        values_list = [
+            {"product_id": self.component.id, "product_qty": 2.0},
+            {
+                "bom_id": bom_no_auto.id,
+                "product_qty": 2.0,
+                "product_uom_id": self.uom_unit.id,
+            },
+            {
+                "bom_id": self.bom.id,
+                "product_qty": 1.0,
+                "product_uom_id": uom_dozen.id,
+            },
+        ]
+        production = self.env["mrp.production"].with_context(
+            _split_create_values_for_auto_validation=True
+        )
+        new_values_list, messages = production.adapt_values_qty_for_auto_validation(
+            values_list
+        )
+        # values without BoM or with a BoM not auto-validated are kept as is
+        self.assertEqual(new_values_list[:2], values_list[:2])
+        # 1 dozen is split into 12 orders of 1 unit, the quantity of the BoM
+        self.assertEqual(len(new_values_list), 14)
+        for values in new_values_list[2:]:
+            self.assertEqual(values["product_qty"], 1)
+            self.assertEqual(values["product_uom_id"], self.uom_unit.id)
+        self.assertEqual(sorted(messages), list(range(2, 14)))
+
+    def test_handle_mark_done_result(self):
+        order = self._create_manufacturing_order(self.bom)
+        # an action opening the backorder: nothing left to do
+        self.assertTrue(order.handle_mark_done_result({"res_model": "mrp.production"}))
+        with self.assertLogs(
+            "odoo.addons.mrp_production_auto_validate.models.mrp_production",
+            level="WARNING",
+        ) as logs:
+            self.assertTrue(order.handle_mark_done_result({"res_model": "res.partner"}))
+        self.assertIn("'res.partner' wizard is not supported", logs.output[0])
+
+    def test_auto_validate_skip_immediate(self):
+        """The 'skip_immediate' key of the transfer is not given to the MO."""
+        order = self._create_manufacturing_order(self.bom)
+        order.action_confirm()
+        picking = order.picking_ids
+        picking.action_assign()
+        self._validate_picking(picking.with_context(skip_immediate=True))
+        self.assertEqual(picking.state, "done")
+        self.assertEqual(order.state, "done")
+
+    def test_validate_picking_without_order(self):
+        picking = self.env["stock.picking"].create(
+            {
+                "picking_type_id": self.wh.in_type_id.id,
+                "location_id": self.env.ref("stock.stock_location_suppliers").id,
+                "location_dest_id": self.wh.lot_stock_id.id,
+                "move_ids": [
+                    Command.create(
+                        {
+                            "product_id": self.component.id,
+                            "product_uom_qty": 1,
+                            "location_id": self.env.ref(
+                                "stock.stock_location_suppliers"
+                            ).id,
+                            "location_dest_id": self.wh.lot_stock_id.id,
+                        }
+                    )
+                ],
+            }
+        )
+        picking.action_confirm()
+        self.assertFalse(picking._get_manufacturing_orders())
+        self._validate_picking(picking)
+        self.assertEqual(picking.state, "done")
