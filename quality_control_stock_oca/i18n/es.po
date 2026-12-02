@@ -11,8 +11,8 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-02-22 07:24+0000\n"
-"PO-Revision-Date: 2026-05-10 11:46+0000\n"
-"Last-Translator: Ed-Spain <eduamoros@gmail.com>\n"
+"PO-Revision-Date: 2026-12-02 11:46+0000\n"
+"Last-Translator: Enric Tobella <etobella@creublanca.es>\n"
 "Language-Team: Spanish (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/es/)\n"
 "Language: es\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__created_inspections
@@ -92,7 +92,7 @@ msgstr "Lote/Nº de serie"
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_tree_view_picking
 msgid "Pick. Src. Doc."
-msgstr ""
+msgstr "Origen Albarán"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__picking_id
@@ -106,7 +106,7 @@ msgstr "Albarán"
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__picking_origin
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_search_view_picking
 msgid "Picking Source Document"
-msgstr ""
+msgstr "Documento Origen Albarán"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_picking_type
@@ -172,12 +172,12 @@ msgstr "Inspecciones desde albarán falladas"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,help:quality_control_stock_oca.field_qc_inspection__picking_origin
 msgid "Reference of the document"
-msgstr ""
+msgstr "Referencia del documento"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_form_view_picking
 msgid "Source"
-msgstr ""
+msgstr "Orígen"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_move
