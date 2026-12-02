@@ -82,8 +82,7 @@ class MultiLevelMrp(models.TransientModel):
         estimates = self.env["stock.demand.estimate"].search(domain)
         for rec in estimates:
             start = rec.date_from
-            if start < today:
-                start = today
+            start = max(start, today)
             mrp_date = fields.Date.from_string(start)
             date_end = fields.Date.from_string(rec.date_to)
             delta = timedelta(days=product_mrp_area.group_estimate_days)

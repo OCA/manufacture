@@ -1,4 +1,4 @@
-<?xml version="1.0" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <record id="mrp_area_form" model="ir.ui.view">
         <field name="name">mrp.area.form - mrp_multi_level_estimate</field>
