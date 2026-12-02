@@ -6,7 +6,6 @@ import logging
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.tools.float_utils import float_round
 
 logger = logging.getLogger(__name__)
 
@@ -19,11 +18,8 @@ class MultiLevelMrp(models.TransientModel):
         mrp_type = "d"
         origin = "fc"
         daily_qty_unrounded = estimate.daily_qty
-        daily_qty = float_round(
-            estimate.daily_qty,
-            precision_rounding=product_mrp_area.product_id.uom_id.rounding,
-            rounding_method="HALF-UP",
-        )
+        uom = product_mrp_area.product_id.uom_id
+        daily_qty = uom.round(estimate.daily_qty)
         days_consumed = 0
         if product_mrp_area.group_estimate_days > 1:
             start = estimate.date_from
@@ -32,11 +28,7 @@ class MultiLevelMrp(models.TransientModel):
         group_estimate_days = min(
             product_mrp_area.group_estimate_days, estimate.duration - days_consumed
         )
-        mrp_qty = float_round(
-            daily_qty_unrounded * group_estimate_days,
-            precision_rounding=product_mrp_area.product_id.uom_id.rounding,
-            rounding_method="HALF-UP",
-        )
+        mrp_qty = uom.round(daily_qty_unrounded * group_estimate_days)
         return {
             "mrp_area_id": product_mrp_area.mrp_area_id.id,
             "product_id": product_mrp_area.product_id.id,

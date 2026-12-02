@@ -1,8 +1,9 @@
 # Copyright 2018-22 ForgeFlow S.L. (http://www.forgeflow.com)
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 
+from odoo import fields
 from odoo.tests import Form
 
 from odoo.addons.mrp_multi_level.tests.common import TestMrpMultiLevelCommon
@@ -38,7 +39,7 @@ class TestMrpMultiLevelEstimate(TestMrpMultiLevelCommon):
         )
 
         # Create 3 consecutive estimates of 1 week length each.
-        today = datetime.today().replace(hour=0)
+        today = fields.Datetime.now().replace(hour=0)
         date_start_1 = today - timedelta(days=3)
         date_end_1 = date_start_1 + timedelta(days=6)
         date_start_2 = date_end_1 + timedelta(days=1)
@@ -371,7 +372,7 @@ class TestMrpMultiLevelEstimate(TestMrpMultiLevelCommon):
             {"product_id": pp_1.id, "mrp_area_id": self.estimate_area.id}
         )
         # Create 1 estimate of 1 week length for the component.
-        date_start = datetime.today().replace(hour=0)
+        date_start = fields.Datetime.now().replace(hour=0)
         date_end = date_start + timedelta(days=6)
         self._create_demand_estimate(pp_1, self.estimate_loc, date_start, date_end, 7)
         date_mo = date_start + timedelta(days=1)
