@@ -49,7 +49,7 @@ class TestMrpMtoOwner(TransactionCase):
             }
         )
 
-    def test_mo_owner_id(self):
+    def _assert_child_mo_owner(self):
         owner = self.env["res.partner"].search([], limit=1)
         mo = self.env["mrp.production"].create(
             {
@@ -67,3 +67,15 @@ class TestMrpMtoOwner(TransactionCase):
         # Test if the owner_id of MO and child MO are the same
         self.assertEqual(mo.owner_id, owner)
         self.assertEqual(mo.owner_id, child_mo.owner_id, "Owner IDs do not match")
+
+    def test_mo_owner_id(self):
+        self._assert_child_mo_owner()
+
+    def test_mo_owner_id_pbm(self):
+        # The child MO's destination is the pick-components move, not a raw move.
+        self.env.ref("stock.warehouse0").manufacture_steps = "pbm"
+        self._assert_child_mo_owner()
+
+    def test_mo_owner_id_pbm_sam(self):
+        self.env.ref("stock.warehouse0").manufacture_steps = "pbm_sam"
+        self._assert_child_mo_owner()

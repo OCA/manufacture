@@ -32,5 +32,11 @@ class StockRule(models.Model):
         )
         move_dest_ids = values.get("move_dest_ids")
         if move_dest_ids:
-            vals["owner_id"] = move_dest_ids[0].raw_material_production_id.owner_id.id
+            # In 2/3-step manufacturing the parent's raw move is behind a pick move.
+            dest_moves = self.env["stock.move"].browse(
+                move_dest_ids._rollup_move_dests(set(move_dest_ids.ids))
+            )
+            owner = dest_moves.raw_material_production_id.owner_id[:1]
+            if owner:
+                vals["owner_id"] = owner.id
         return vals
