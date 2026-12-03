@@ -1,6 +1,6 @@
 [project]
 name = "odoo-addons-oca-manufacture"
-version = "19.0.20261203.0"
+version = "19.0.20261203.1"
 dependencies = [
     "odoo-addon-account_move_line_mrp_info==19.0.*",
     "odoo-addon-mrp_attachment_mgmt==19.0.*",
@@ -10,6 +10,7 @@ dependencies = [
     "odoo-addon-mrp_bom_image==19.0.*",
     "odoo-addon-mrp_bom_note==19.0.*",
     "odoo-addon-mrp_bom_tracking==19.0.*",
+    "odoo-addon-mrp_finished_backorder_product==19.0.*",
     "odoo-addon-mrp_lot_number_propagation==19.0.*",
     "odoo-addon-mrp_multi_level==19.0.*",
     "odoo-addon-mrp_multi_level_estimate==19.0.*",
