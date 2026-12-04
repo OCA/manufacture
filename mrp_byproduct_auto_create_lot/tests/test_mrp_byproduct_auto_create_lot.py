@@ -168,6 +168,19 @@ class TestMrpByproductAutoLot(CommonMrpByproductAutoCreateLot, TransactionCase):
         )
         self.assertEqual(len(serial), 3)
 
+    def test_manufacture_byproduct_auto_create_lot_from_category(self):
+        """The category's auto create lot applies when the product's is unset."""
+        product = self._create_product(auto=False)
+        product.categ_id = self.env["product.category"].create(
+            {"name": "Auto Lot", "auto_create_lot": True}
+        )
+        bom = self._create_bom(product=self.product_manuf.id, by_product=product)
+        production = self._create_manufacturing_order(bom=bom)
+        production.action_confirm()
+        production.qty_producing = 1.0
+        production.button_mark_done()
+        self.assertTrue(production.move_byproduct_ids.move_line_ids.lot_id)
+
     def _assign_manual_serials(self, moves):
         moves.move_line_ids.quantity = 1.0
         for line in moves.move_line_ids:
