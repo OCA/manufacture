@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: nl\n"
-"PO-Revision-Date: 2026-12-02 20:46+0000\n"
+"PO-Revision-Date: 2026-12-04 21:46+0000\n"
 "X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_multi_level
@@ -887,7 +887,8 @@ msgid ""
 "Set this if you need to procure from a different locationthan area's "
 "location."
 msgstr ""
-"Instellen indien inkoop van afwijkende locatie dan ingesteld op MRP zone."
+"Instellen indien inkoop/productie van afwijkende locatie dan ingesteld op "
+"MRP zone."
 
 #. module: mrp_multi_level
 #: model:ir.model.fields,field_description:mrp_multi_level.field_mrp_move__origin
