@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-13 17:46+0000\n"
+"PO-Revision-Date: 2026-12-05 22:46+0000\n"
 "Last-Translator: pthn-bs <piethein@boerschappen.nl>\n"
 "Language-Team: none\n"
 "Language: nl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_bom_tracking
 #: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
@@ -68,26 +68,31 @@ msgid ""
 "case the product is subcontracted, this can be used to determine the date at "
 "which components should be sent to the subcontractor."
 msgstr ""
+"Gemiddelde doorlooptijd in dagen om dit product te produceren. Bij een "
+"stuklijst met meerdere niveaus worden de productiedoorlooptijden van de "
+"componenten opgeteld. Als het product wordt uitbesteed, kan dit worden "
+"gebruikt om de datum te bepalen waarop de componenten naar de onderaannemer "
+"moeten worden verzonden."
 
 #. module: mrp_bom_tracking
 #: model:ir.model,name:mrp_bom_tracking.model_mrp_bom
 msgid "Bill of Material"
-msgstr ""
+msgstr "Stuklijst"
 
 #. module: mrp_bom_tracking
 #: model:ir.model,name:mrp_bom_tracking.model_mrp_bom_line
 msgid "Bill of Material Line"
-msgstr ""
+msgstr "Stuklijstregel"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__type
 msgid "BoM Type"
-msgstr ""
+msgstr "Stuklijst type"
 
 #. module: mrp_bom_tracking
 #: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
 msgid "Consumed in Operation:"
-msgstr ""
+msgstr "Verbruikt in Bewerkingssoort:"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__days_to_prepare_mo
@@ -96,11 +101,16 @@ msgid ""
 "enough time to replenish components or manufacture semi-finished products.\n"
 "Note that security lead times will also be considered when appropriate."
 msgstr ""
+"Maak en bevestig productieorders dit aantal dagen van tevoren, zodat er "
+"genoeg tijd is om componenten aan te vullen of halffabricaten te "
+"produceren.\n"
+"Houd er rekening mee dat ook veiligheidsdoorlooptijden worden meegenomen "
+"waar van toepassing."
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__days_to_prepare_mo
 msgid "Days to prepare Manufacturing Order"
-msgstr ""
+msgstr "Dagen om productieorder voor te bereiden"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__consumption
@@ -116,32 +126,45 @@ msgid ""
 "  * Blocked: only a manager can close a manufacturing order when the BoM "
 "consumption is not respected."
 msgstr ""
+"Bepaalt of je meer of minder componenten mag verbruiken dan de hoeveelheid "
+"die op de stuklijst is vastgelegd:\n"
+"  * Toegestaan: toegestaan voor alle productiegebruikers.\n"
+"  * Toegestaan met waarschuwing: toegestaan voor alle productiegebruikers, "
+"met een overzicht van de verbruiksverschillen bij het afsluiten van de "
+"productieorder.\n"
+"  Let op: bij componenten met Verbruik markeren, waarbij het verbruik "
+"uitsluitend handmatig wordt geregistreerd, worden waar van toepassing ook "
+"verbruikswaarschuwingen gegeven.\n"
+"  * Geblokkeerd: alleen een manager kan een productieorder afsluiten als het "
+"stuklijstverbruik niet wordt gerespecteerd."
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__consumption
 msgid "Flexible Consumption"
-msgstr ""
+msgstr "Flexibel verbruik"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__product_id
 msgid ""
 "If a product variant is defined the BOM is available only for this product."
 msgstr ""
+"Als er een productvariant is opgegeven, is de stuklijst alleen beschikbaar "
+"voor dit product."
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__produce_delay
 msgid "Manufacturing Lead Time"
-msgstr ""
+msgstr "Productiedoorlooptijd"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__ready_to_produce
 msgid "Manufacturing Readiness"
-msgstr ""
+msgstr "Productiegereedheid"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__picking_type_id
 msgid "Operation Type"
-msgstr ""
+msgstr "Bewerkingssoort"
 
 #. module: mrp_bom_tracking
 #: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__product_tmpl_id
