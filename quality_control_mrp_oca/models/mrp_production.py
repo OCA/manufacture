@@ -26,6 +26,39 @@ class MrpProduction(models.Model):
         compute="_compute_created_inspections", string="Created inspections"
     )
 
+    def _get_qc_trigger_lines(self, product, timings):
+        qc_trigger = self.env.ref("quality_control_mrp_oca.qc_trigger_mrp")
+        trigger_lines = set()
+        for model in [
+            "qc.trigger.product_category_line",
+            "qc.trigger.product_template_line",
+            "qc.trigger.product_line",
+        ]:
+            trigger_lines = trigger_lines.union(
+                self.env[model].get_trigger_line_for_product(
+                    qc_trigger, timings, product
+                )
+            )
+        return _filter_trigger_lines(trigger_lines)
+
+    def action_confirm(self):
+        draft_productions = self.filtered(lambda p: p.state == "draft")
+        res = super().action_confirm()
+        inspection_model = self.env["qc.inspection"].sudo()
+        for move in draft_productions.move_finished_ids:
+            for trigger_line in self._get_qc_trigger_lines(
+                move.product_id, ["before", "plan_ahead"]
+            ):
+                inspection_model._make_inspection(move, trigger_line, date=move.date)
+        return res
+
+    def action_cancel(self):
+        res = super().action_cancel()
+        self.sudo().qc_inspections_ids.filtered(
+            lambda x: x.state == "plan"
+        ).action_cancel()
+        return res
+
     def _post_inventory(self, cancel_backorder=False):
         done_moves = self.mapped("move_finished_ids").filtered(
             lambda r: r.state == "done"
@@ -36,20 +69,19 @@ class MrpProduction(models.Model):
             self.mapped("move_finished_ids").filtered(lambda r: r.state == "done")
             - done_moves
         )
-        if new_done_moves:
-            qc_trigger = self.env.ref("quality_control_mrp_oca.qc_trigger_mrp")
+        plan_inspections = (
+            inspection_model.sudo()
+            ._get_existing_inspections(new_done_moves)
+            .filtered(lambda x: x.state == "plan")
+        )
+        plan_inspections.write({"state": "ready", "date": fields.Datetime.now()})
         for move in new_done_moves:
-            trigger_lines = set()
-            for model in [
-                "qc.trigger.product_category_line",
-                "qc.trigger.product_template_line",
-                "qc.trigger.product_line",
-            ]:
-                trigger_lines = trigger_lines.union(
-                    self.env[model].get_trigger_line_for_product(
-                        qc_trigger, ["after"], move.product_id
-                    )
-                )
-            for trigger_line in _filter_trigger_lines(trigger_lines):
+            planned_tests = plan_inspections.filtered(
+                lambda i, move=move: i.object_id == move
+            ).test
+            for trigger_line in self._get_qc_trigger_lines(move.product_id, ["after"]):
+                if trigger_line.test in planned_tests:
+                    # The plan ahead inspection already covers this trigger line
+                    continue
                 inspection_model._make_inspection(move, trigger_line)
         return res
