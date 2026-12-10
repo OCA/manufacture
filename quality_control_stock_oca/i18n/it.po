@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-02-22 07:24+0000\n"
-"PO-Revision-Date: 2026-06-03 08:11+0000\n"
+"PO-Revision-Date: 2026-12-10 11:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: Italian (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/it/)\n"
@@ -22,22 +22,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_quality_control_stock_oca_check_picking
 msgid "Check Quality Control of Pickings"
-msgstr ""
+msgstr "Verifica controllo qualità dei prelievi"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
 msgid "Complete Inspections"
-msgstr ""
+msgstr "Completa ispezioni"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Creato da"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__created_inspections
@@ -48,17 +48,17 @@ msgstr "Ispezioni create"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Creato il"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
 msgid "Discard"
-msgstr ""
+msgstr "Abbandona"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nome visualizzato"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__done_inspections
@@ -69,7 +69,7 @@ msgstr "Ispezioni eseguite"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,help:quality_control_stock_oca.field_qc_trigger__inspection_per_lot
@@ -116,12 +116,12 @@ msgstr "Ispezioni relative a questo prelievo."
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultimo aggiormento di"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultimo aggiornamento il"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__lot_id
@@ -141,6 +141,8 @@ msgstr "Lotto/seriale"
 #: model:ir.model.fields,help:quality_control_stock_oca.field_product_template__remind_qc
 msgid "Notify to perform Quality Control on this product when scheduled"
 msgstr ""
+"Inviare una notifica per eseguire il controllo qualità su questo prodotto, "
+"secondo la pianificazione prevista"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_tree_view_picking
@@ -170,12 +172,12 @@ msgstr "Tipo prelievo"
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Prodotto"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
 msgid "QC Check"
-msgstr ""
+msgstr "Verifica CQ"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_qc_inspection
@@ -240,18 +242,18 @@ msgstr "Riferimento del documento"
 #. module: quality_control_stock_oca
 #: model:ir.actions.act_window,name:quality_control_stock_oca.action_qc_check
 msgid "Related Quality Control not completed"
-msgstr ""
+msgstr "Controllo qualità correlato non completato"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_product_product__remind_qc
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_product_template__remind_qc
 msgid "Remind Quality Control"
-msgstr ""
+msgstr "Promemoria controllo qualità"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
 msgid "Skip Inspections"
-msgstr ""
+msgstr "Salta ispezioni"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
@@ -260,6 +262,10 @@ msgid ""
 "                        You should complete all inspections before "
 "proceeding with validation."
 msgstr ""
+"Alcuni controlli non sono stati eseguiti (né con esito positivo né con esito "
+"negativo).\n"
+"                        È necessario completare tutti i controlli prima di "
+"procedere con la convalida."
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_form_view_picking
@@ -274,7 +280,7 @@ msgstr "Movimento di magazzino"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__stock_picking_ids
 msgid "Stock Picking"
-msgstr ""
+msgstr "Prelievo di magazzino"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_picking
