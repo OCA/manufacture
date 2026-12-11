@@ -102,6 +102,34 @@ class TestMrpProduction(Common):
         with self.assertRaisesRegex(UserError, "already exists and has been used"):
             self.order.button_mark_done()
 
+    def test_order_post_inventory_lot_already_used_but_no_stock_left(self):
+        self._update_stock_component_qty(self.order)
+        self.order.action_confirm()
+        self.order.action_assign()
+        self._set_qty_done(self.order)
+        self.assertEqual(self.order.propagated_lot_producing, self.LOT_NAME)
+        # Create a lot with the same number for the finished product, with
+        # only a leftover quant in an inventory loss location (as after an
+        # unbuild or an inventory adjustment): the lot is not on hand
+        # anymore and can be propagated again
+        existing_lot = self.env["stock.production.lot"].create(
+            {
+                "product_id": self.order.product_id.id,
+                "company_id": self.order.company_id.id,
+                "name": self.order.propagated_lot_producing,
+            }
+        )
+        self._update_qty_in_location(
+            self.env.ref("stock.location_inventory"),
+            self.order.product_id,
+            1,
+            lot=existing_lot,
+        )
+        self.assertTrue(existing_lot.quant_ids)
+        self.assertFalse(existing_lot.product_qty)
+        self.order.button_mark_done()
+        self.assertEqual(self.order.lot_producing_id, existing_lot)
+
     def test_confirm_with_variant_ok(self):
         self._add_color_and_legs_variants(self.bom_product_template)
         self._add_color_and_legs_variants(self.product_template_tracked_by_sn)
