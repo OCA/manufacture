@@ -1,6 +1,6 @@
 from odoo import Command
 from odoo.exceptions import UserError, ValidationError
-from odoo.tests import Form
+from odoo.tests import Form, new_test_user
 
 from .common import TestMrpBomAttributeMatchBase
 
@@ -264,3 +264,27 @@ class TestMrpBomAttributeMatch(TestMrpBomAttributeMatchBase):
 
         # BOM price should be 0 since the component line is ignored
         self.assertEqual(bom_price, 0.0)
+
+    def test_manufacturing_order_mrp_user(self):
+        """A manufacturing user can read but not write BoM lines."""
+        mrp_user = new_test_user(
+            self.env,
+            login="mrp_user",
+            groups="mrp.group_mrp_user,stock.group_stock_user",
+        )
+        sword_cyan = self.product_sword.product_variant_ids[0]
+        plastic_cyan = self.product_plastic.product_variant_ids[0]
+        self.env["stock.quant"]._update_available_quantity(
+            plastic_cyan, self.warehouse.lot_stock_id, 10
+        )
+        mo_form = Form(self.env["mrp.production"].with_user(mrp_user))
+        mo_form.product_id = sword_cyan
+        mo_form.bom_id = self.bom_id
+        mo_form.product_qty = 1
+        mo = mo_form.save()
+        mo.action_confirm()
+        self.assertEqual(mo.move_raw_ids.product_id, plastic_cyan + self.product_9)
+        mo.action_assign()
+        mo.move_raw_ids.picked = True
+        mo.button_mark_done()
+        self.assertEqual(mo.state, "done")
