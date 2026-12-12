@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-02-22 07:24+0000\n"
-"PO-Revision-Date: 2026-06-13 09:10+0000\n"
+"PO-Revision-Date: 2026-12-12 16:46+0000\n"
 "Last-Translator: Matjaz Mozetic <matjaz@luxim.si>\n"
 "Language-Team: Slovenian (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/sl/)\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || "
 "n%100==4 ? 2 : 3;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_quality_control_stock_oca_check_picking
@@ -34,7 +34,7 @@ msgstr ""
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__create_uid
 msgid "Created by"
-msgstr ""
+msgstr "Ustvaril"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__created_inspections
@@ -45,17 +45,17 @@ msgstr "Ustvarjene inšpekcije"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__create_date
 msgid "Created on"
-msgstr ""
+msgstr "Ustvarjeno"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
 msgid "Discard"
-msgstr ""
+msgstr "Zavrži"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Prikazani naziv"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__done_inspections
@@ -66,7 +66,7 @@ msgstr "Opravljene inšpekcije"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,help:quality_control_stock_oca.field_qc_trigger__inspection_per_lot
@@ -113,12 +113,12 @@ msgstr "Inšpekcije vezane na ta zbirnik."
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Zadnji posodobil"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Zadnjič posodobljeno"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__lot_id
@@ -138,6 +138,8 @@ msgstr "Lot/serijska št."
 #: model:ir.model.fields,help:quality_control_stock_oca.field_product_template__remind_qc
 msgid "Notify to perform Quality Control on this product when scheduled"
 msgstr ""
+"Opozori, da je treba na tem izdelku opraviti nadzor kakovosti v skladu z "
+"načrtom"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.qc_inspection_tree_view_picking
@@ -167,7 +169,7 @@ msgstr "Tip dobavnice"
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_product_template
 msgid "Product"
-msgstr ""
+msgstr "Proizvod"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.check_picking_wizard_view_form
@@ -271,7 +273,7 @@ msgstr "Premik zaloge"
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_quality_control_stock_oca_check_picking__stock_picking_ids
 msgid "Stock Picking"
-msgstr ""
+msgstr "Dobavnica"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_picking
