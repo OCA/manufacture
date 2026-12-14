@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2021-02-22 07:24+0000\n"
-"PO-Revision-Date: 2026-05-23 04:19+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/gl/)\n"
@@ -18,14 +18,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: quality_control_stock_oca
 #. odoo-python
 #: code:addons/quality_control_stock_oca/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Control quality is required to validate this Transfert."
-msgstr ""
+msgstr "É necesario un control de calidade para validar este traslado."
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__created_inspections
@@ -42,13 +42,15 @@ msgstr "Inspeccións realizadas"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.stock_picking_qc_view
+#, fuzzy
 msgid "Failed inspections"
-msgstr ""
+msgstr "Inspeccións fallidas"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_picking__inspection_required_message
+#, fuzzy
 msgid "Inspection Required Message"
-msgstr ""
+msgstr "Mensaxe de inspección requirida"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_stock_lot__qc_inspections_ids
@@ -81,8 +83,9 @@ msgstr "Inspeccións relativas a este albará."
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__is_mandatory_to_validate
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_trigger__is_mandatory_to_validate
+#, fuzzy
 msgid "Is Mandatory To Validate"
-msgstr ""
+msgstr "É obrigatorio para validar"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__lot_id
@@ -99,8 +102,9 @@ msgstr "Lote/Número de serie"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.stock_picking_qc_view
+#, fuzzy
 msgid "Passed inspections"
-msgstr ""
+msgstr "Inspeccións superadas"
 
 #. module: quality_control_stock_oca
 #: model:ir.model.fields,field_description:quality_control_stock_oca.field_qc_inspection__picking_id
@@ -173,8 +177,9 @@ msgstr "Inspeccións desde albará falladas"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_move
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: quality_control_stock_oca
 #: model:ir.model,name:quality_control_stock_oca.model_stock_picking
@@ -184,10 +189,10 @@ msgstr "Transferir"
 #. module: quality_control_stock_oca
 #. odoo-python
 #: code:addons/quality_control_stock_oca/models/stock_picking.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You must validate the following inspections before validating the picking:\n"
-msgstr ""
+msgstr "Debe validar as seguintes inspeccións antes de validar o albará:\n"
 
 #. module: quality_control_stock_oca
 #: model_terms:ir.ui.view,arch_db:quality_control_stock_oca.stock_lot_qc_view
