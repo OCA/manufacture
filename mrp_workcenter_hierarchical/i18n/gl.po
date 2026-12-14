@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 15:56+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,17 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_workcenter_hierarchical
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.view_wiz_switch_workcenter_form
+#, fuzzy
 msgid "Apply"
-msgstr ""
+msgstr "Aplicar"
 
 #. module: mrp_workcenter_hierarchical
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.view_wiz_switch_workcenter_form
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_mrp_workcenter__child_ids
@@ -33,23 +35,27 @@ msgstr "Nenos"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model,name:mrp_workcenter_hierarchical.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model,name:mrp_workcenter_hierarchical.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__display_name
@@ -68,13 +74,15 @@ msgstr "Última Modificación o"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_mrp_workcenter__parent_id
@@ -106,40 +114,51 @@ msgstr "Roteiro Parental"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__parent_workcenter_id
+#, fuzzy
 msgid "Parent Workcenter"
-msgstr ""
+msgstr "Centro de traballo pai"
 
 #. module: mrp_workcenter_hierarchical
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.view_wiz_switch_workcenter_form
+#, fuzzy
 msgid "Replace selected workcenters by another one."
-msgstr ""
+msgstr "Substituír os centros de traballo seleccionados por outro."
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.actions.act_window,name:mrp_workcenter_hierarchical.action_switch_workcenter
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.view_wiz_switch_workcenter_form
+#, fuzzy
 msgid "Switch Workcenter"
-msgstr ""
+msgstr "Cambiar centro de traballo"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model,name:mrp_workcenter_hierarchical.model_switch_workcenter
+#, fuzzy
 msgid "Switch Workcenter onf workorders"
-msgstr ""
+msgstr "Cambiar o centro de traballo das ordes de traballo"
 
 #. module: mrp_workcenter_hierarchical
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "The parent level on workcenters will be empty if case of  there are no parent/great parent or more.\n"
 "                                On the contrary, by default, the parent level are always set, allowing a view by workorder grouped by top parent workcenter"
 msgstr ""
+"O nivel pai dos centros de traballo quedará baleiro no caso de que non haxa "
+"pai/avó ou máis. Pola contra, por defecto, o nivel pai establécese sempre, o "
+"que permite unha vista por orde de traballo agrupada polo centro de traballo "
+"pai superior"
 
 #. module: mrp_workcenter_hierarchical
 #. odoo-python
 #: code:addons/mrp_workcenter_hierarchical/wizards/switch_workcenter.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "The present workcenter of the workorders does not belong to any group of "
 "workcenter. It can't be switched"
 msgstr ""
+"O centro de traballo actual das ordes de traballo non pertence a ningún "
+"grupo de centros de traballo. Non se pode cambiar"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model,name:mrp_workcenter_hierarchical.model_mrp_workcenter
@@ -148,32 +167,38 @@ msgstr "Centro de traballo"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_switch_workcenter__workcenter_id
+#, fuzzy
 msgid "Workcenter"
-msgstr ""
+msgstr "Centro de traballo"
 
 #. module: mrp_workcenter_hierarchical
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_res_company__workcenter_parent_level_empty
 #: model:ir.model.fields,field_description:mrp_workcenter_hierarchical.field_res_config_settings__workcenter_parent_level_empty
+#, fuzzy
 msgid "Workcenter Parent Level Empty"
-msgstr ""
+msgstr "Nivel pai do centro de traballo baleiro"
 
 #. module: mrp_workcenter_hierarchical
 #. odoo-python
 #: code:addons/mrp_workcenter_hierarchical/wizards/switch_workcenter.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "You can not change the workcenter of an in progress or done operation"
 msgstr ""
+"Non se pode cambiar o centro de traballo dunha operación en curso ou feita"
 
 #. module: mrp_workcenter_hierarchical
 #. odoo-python
 #: code:addons/mrp_workcenter_hierarchical/wizards/switch_workcenter.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "You can only change the workcenter of workorders belonging to the same "
 "workcenter"
 msgstr ""
+"Só se pode cambiar o centro de traballo de ordes de traballo que pertenzan "
+"ao mesmo centro de traballo"
 
 #. module: mrp_workcenter_hierarchical
 #: model_terms:ir.ui.view,arch_db:mrp_workcenter_hierarchical.view_wiz_switch_workcenter_form
+#, fuzzy
 msgid "or"
-msgstr ""
+msgstr "ou"
