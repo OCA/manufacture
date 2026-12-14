@@ -9,8 +9,8 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2016-09-14 13:02+0000\n"
-"PO-Revision-Date: 2019-03-01 14:52+0000\n"
-"Last-Translator: Marta Vázquez Rodríguez <vazrodmar@gmail.com>\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: Galician (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/gl/)\n"
 "Language: gl\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.4\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
@@ -46,31 +46,37 @@ msgstr "Lista de materiais"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__bom_line_ids
+#, fuzzy
 msgid "BoM Lines"
-msgstr ""
+msgstr "Liñas de LdM"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__type
+#, fuzzy
 msgid "BoM Type"
-msgstr ""
+msgstr "Tipo de LdM"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__byproduct_ids
+#, fuzzy
 msgid "By-products"
-msgstr ""
+msgstr "Subprodutos"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: mrp_bom_version
 #: model:ir.model,name:mrp_bom_version.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__consumption
+#, fuzzy
 msgid ""
 "Defines if you can consume more or less components than the quantity defined "
 "on the BoM:\n"
@@ -83,6 +89,17 @@ msgid ""
 "  * Blocked: only a manager can close a manufacturing order when the BoM "
 "consumption is not respected."
 msgstr ""
+"Define se pode consumir máis ou menos compoñentes que a cantidade definida "
+"na LdM:\n"
+"  * Permitido: permítese para todos os usuarios de fabricación.\n"
+"  * Permitido con advertencia: permítese para todos os usuarios de "
+"fabricación cun resumo das diferenzas de consumo ao pechar a orde de "
+"fabricación.\n"
+"  Teña en conta que no caso de consumo manual de compoñentes, no que o "
+"consumo se rexistra exclusivamente de forma manual, as advertencias de "
+"consumo emitiranse cando proceda.\n"
+"  * Bloqueado: só un administrador pode pechar unha orde de fabricación "
+"cando non se respecta o consumo da LdM."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields.selection,name:mrp_bom_version.selection__mrp_bom__state__draft
@@ -93,8 +110,9 @@ msgstr "Borrador"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__consumption
+#, fuzzy
 msgid "Flexible Consumption"
-msgstr ""
+msgstr "Consumo flexible"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields.selection,name:mrp_bom_version.selection__mrp_bom__state__historical
@@ -110,9 +128,12 @@ msgstr "Data histórica"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_id
+#, fuzzy
 msgid ""
 "If a product variant is defined the BOM is available only for this product."
 msgstr ""
+"Se se define unha variante de produto, a LdM só estará dispoñible para ese "
+"produto."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_res_config_settings__active_draft
@@ -133,8 +154,9 @@ msgstr "Versión LdM"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__ready_to_produce
+#, fuzzy
 msgid "Manufacturing Readiness"
-msgstr ""
+msgstr "Preparación para a fabricación"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
@@ -149,49 +171,58 @@ msgstr "Versións antigas"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__picking_type_id
+#, fuzzy
 msgid "Operation Type"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__operation_ids
+#, fuzzy
 msgid "Operations"
-msgstr ""
+msgstr "Operacións"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__previous_bom_id
+#, fuzzy
 msgid "Previous BoM"
-msgstr ""
+msgstr "LdM anterior"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_tmpl_id
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_id
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_qty
+#, fuzzy
 msgid "Quantity"
-msgstr ""
+msgstr "Cantidade"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__code
+#, fuzzy
 msgid "Reference"
-msgstr ""
+msgstr "Referencia"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__state
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_search_view
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_res_config_settings__group_mrp_bom_version
@@ -200,11 +231,15 @@ msgstr "Pódese volver do estado activo ao estado borrador"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_qty
+#, fuzzy
 msgid ""
 "This should be the smallest quantity that this product can be produced in. "
 "If the BOM contains operations, make sure the work center capacity is "
 "accurate."
 msgstr ""
+"Esta debe ser a cantidade máis pequena que se pode producir deste produto. "
+"Se a LdM contén operacións, asegúrese de que a capacidade do centro de "
+"traballo sexa precisa."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_res_config_settings__active_draft
@@ -217,15 +252,18 @@ msgstr ""
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_uom_id
+#, fuzzy
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Unidade de medida"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_uom_id
+#, fuzzy
 msgid ""
 "Unit of Measure (Unit of Measure) is the unit of measurement for the "
 "inventory control"
 msgstr ""
+"A unidade de medida é a unidade de medición para o control do inventario"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__version
@@ -239,12 +277,18 @@ msgstr "Versións"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__picking_type_id
+#, fuzzy
 msgid ""
 "When a procurement has a ‘produce’ route with a operation type set, it will "
 "try to create a Manufacturing Order for that product using a BoM of the same "
 "operation type. That allows to define stock rules which trigger different "
 "manufacturing orders with different BoMs."
 msgstr ""
+"Cando un abastecemento ten unha ruta de \"fabricación\" cun tipo de "
+"operación, tentará crear unha orde de fabricación para ese produto "
+"utilizando unha LdM do mesmo tipo de operación. Iso permite definir regras "
+"de almacén que desencadean diferentes ordes de fabricación con diferentes "
+"LdM."
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
@@ -265,10 +309,13 @@ msgstr ""
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
+#, fuzzy
 msgid ""
 "You will activate the BoM, then you won't be able to edit it after this. Are "
 "you sure you want to proceed?"
 msgstr ""
+"Vai activar a LdM e non poderá editarla despois. Está seguro de que desexa "
+"continuar?"
 
 #~ msgid "Group By..."
 #~ msgstr "Agrupar por..."
