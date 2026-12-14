@@ -6,53 +6,66 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_product_produce_delay_in_hour
 #: model:ir.model.fields,help:mrp_product_produce_delay_in_hour.field_product_product__produce_delay
 #: model:ir.model.fields,help:mrp_product_produce_delay_in_hour.field_product_template__produce_delay
+#, fuzzy
 msgid ""
 "Average lead time in days to manufacture this product. In the case of multi-"
 "level BOM, the manufacturing lead times of the components will be added. In "
 "case the product is subcontracted, this can be used to determine the date at"
 " which components should be sent to the subcontractor."
 msgstr ""
+"Tempo medio de entrega en días para fabricar este produto. No caso dunha "
+"lista de materiais de varios niveis engadiranse os prazos de fabricación dos "
+"compoñentes. Se o produto se subcontrata, isto pode utilizarse para "
+"determinar a data na que debe enviar os produtos ao subcontratista."
 
 #. module: mrp_product_produce_delay_in_hour
 #: model:ir.model.fields,help:mrp_product_produce_delay_in_hour.field_product_product__produce_delay_in_hour
 #: model:ir.model.fields,help:mrp_product_produce_delay_in_hour.field_product_template__produce_delay_in_hour
+#, fuzzy
 msgid "Average lead time in hours to manufacture this Product."
-msgstr ""
+msgstr "Tempo medio de fabricación en horas para fabricar este produto."
 
 #. module: mrp_product_produce_delay_in_hour
 #: model_terms:ir.ui.view,arch_db:mrp_product_produce_delay_in_hour.view_mrp_product_produce_delay_in_hour
+#, fuzzy
 msgid "Manuf. Lead Time"
-msgstr ""
+msgstr "Prazo de fabricación"
 
 #. module: mrp_product_produce_delay_in_hour
 #: model:ir.model.fields,field_description:mrp_product_produce_delay_in_hour.field_product_product__produce_delay
 #: model:ir.model.fields,field_description:mrp_product_produce_delay_in_hour.field_product_template__produce_delay
+#, fuzzy
 msgid "Manufacturing Lead Time"
-msgstr ""
+msgstr "Prazo de fabricación"
 
 #. module: mrp_product_produce_delay_in_hour
 #: model:ir.model.fields,field_description:mrp_product_produce_delay_in_hour.field_product_product__produce_delay_in_hour
 #: model:ir.model.fields,field_description:mrp_product_produce_delay_in_hour.field_product_template__produce_delay_in_hour
+#, fuzzy
 msgid "Produce Delay In Hour"
-msgstr ""
+msgstr "Prazo de produción en horas"
 
 #. module: mrp_product_produce_delay_in_hour
 #: model:ir.model,name:mrp_product_produce_delay_in_hour.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: mrp_product_produce_delay_in_hour
 #: model_terms:ir.ui.view,arch_db:mrp_product_produce_delay_in_hour.view_mrp_product_produce_delay_in_hour
+#, fuzzy
 msgid "hours"
-msgstr ""
+msgstr "horas"
