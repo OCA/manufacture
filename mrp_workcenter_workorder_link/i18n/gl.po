@@ -1,0 +1,82 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_workcenter_workorder_link
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_view
+msgid "<span class=\"o_stat_text\">Workorders</span>"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model:ir.model,name:mrp_workcenter_workorder_link.model_mrp_workcenter
+msgid "Work Center"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model:ir.model,name:mrp_workcenter_workorder_link.model_mrp_workorder
+msgid "Work Order"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model:ir.model.fields,field_description:mrp_workcenter_workorder_link.field_mrp_workcenter__pending_order_ids
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_view
+msgid "Work Orders"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_view
+msgid "Work Orders filtered with this workcenter"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_production_workcenter_tree_view_inherit
+msgid "Workcenter"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_tree_view
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_view
+msgid "Workorders"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "expected duration"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "lot/serial"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "operation"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "produced quantity"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "quantity"
+msgstr ""
+
+#. module: mrp_workcenter_workorder_link
+#: model_terms:ir.ui.view,arch_db:mrp_workcenter_workorder_link.mrp_workcenter_mrp_workorder_tree_view
+msgid "real duration"
+msgstr ""
