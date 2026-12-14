@@ -1,0 +1,88 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_weight
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: mrp_bom_weight
+#: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+msgid "<span> kg</span>"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model,name:mrp_bom_weight.model_mrp_bom
+msgid "Bill of Material"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model,name:mrp_bom_weight.model_mrp_bom_line
+msgid "Bill of Material Line"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__display_set_quantity_with_net_quantities
+msgid "Display Set Quantity With Net Quantities"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_gross_weight
+msgid "Gross weight (kg)"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__bom_components_total_gross_weight
+msgid "Gross weight of components"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__bom_components_total_gross_weight
+msgid "Gross weight of components in kg"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+msgid "It will set BoM quantity with sum of net weight quantities"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_net_weight_percentage
+msgid "Net weight %"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_net_weight
+#: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+msgid "Net weight (kg)"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__bom_components_total_net_weight
+msgid "Net weight of components"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__bom_components_total_net_weight
+msgid "Net weight of components in kg"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__display_set_quantity_with_net_quantities
+msgid ""
+"Technical field used to display or hide button "
+"set_bom_quantity_with_net_quantities in the BoM Form view"
+msgstr ""
+
+#. module: mrp_bom_weight
+#: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+msgid "⇑ Update BoM quantity"
+msgstr ""
