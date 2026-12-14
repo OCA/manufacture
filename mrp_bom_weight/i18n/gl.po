@@ -6,83 +6,101 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_bom_weight
 #: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+#, fuzzy
 msgid "<span> kg</span>"
-msgstr ""
+msgstr "<span> kg</span>"
 
 #. module: mrp_bom_weight
 #: model:ir.model,name:mrp_bom_weight.model_mrp_bom
+#, fuzzy
 msgid "Bill of Material"
-msgstr ""
+msgstr "Lista de materiais"
 
 #. module: mrp_bom_weight
 #: model:ir.model,name:mrp_bom_weight.model_mrp_bom_line
+#, fuzzy
 msgid "Bill of Material Line"
-msgstr ""
+msgstr "Liña de lista de materiais"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__display_set_quantity_with_net_quantities
+#, fuzzy
 msgid "Display Set Quantity With Net Quantities"
-msgstr ""
+msgstr "Amosar a cantidade definida coas cantidades netas"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_gross_weight
+#, fuzzy
 msgid "Gross weight (kg)"
-msgstr ""
+msgstr "Peso bruto (kg)"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__bom_components_total_gross_weight
+#, fuzzy
 msgid "Gross weight of components"
-msgstr ""
+msgstr "Peso bruto dos compoñentes"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__bom_components_total_gross_weight
+#, fuzzy
 msgid "Gross weight of components in kg"
-msgstr ""
+msgstr "Peso bruto dos compoñentes en kg"
 
 #. module: mrp_bom_weight
 #: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+#, fuzzy
 msgid "It will set BoM quantity with sum of net weight quantities"
-msgstr ""
+msgstr "Establecerá a cantidade da LdM coa suma das cantidades de peso neto"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_net_weight_percentage
+#, fuzzy
 msgid "Net weight %"
-msgstr ""
+msgstr "Peso neto %"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom_line__line_net_weight
 #: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+#, fuzzy
 msgid "Net weight (kg)"
-msgstr ""
+msgstr "Peso neto (kg)"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,field_description:mrp_bom_weight.field_mrp_bom__bom_components_total_net_weight
+#, fuzzy
 msgid "Net weight of components"
-msgstr ""
+msgstr "Peso neto dos compoñentes"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__bom_components_total_net_weight
+#, fuzzy
 msgid "Net weight of components in kg"
-msgstr ""
+msgstr "Peso neto dos compoñentes en kg"
 
 #. module: mrp_bom_weight
 #: model:ir.model.fields,help:mrp_bom_weight.field_mrp_bom__display_set_quantity_with_net_quantities
+#, fuzzy
 msgid ""
 "Technical field used to display or hide button "
 "set_bom_quantity_with_net_quantities in the BoM Form view"
 msgstr ""
+"Campo técnico usado para mostrar ou agochar o botón "
+"set_bom_quantity_with_net_quantities na vista de formulario da LdM"
 
 #. module: mrp_bom_weight
 #: model_terms:ir.ui.view,arch_db:mrp_bom_weight.view_mrp_bom_form
+#, fuzzy
 msgid "⇑ Update BoM quantity"
-msgstr ""
+msgstr "⇑ Actualizar a cantidade da LdM"
