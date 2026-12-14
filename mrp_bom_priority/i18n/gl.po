@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_priority
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+
+#. module: mrp_bom_priority
+#: model:ir.model,name:mrp_bom_priority.model_mrp_bom
+msgid "Bill of Material"
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields,help:mrp_bom_priority.field_mrp_bom__priority
+msgid "Helps prioritize BoM."
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields.selection,name:mrp_bom_priority.selection__mrp_bom__priority__2
+msgid "High"
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields.selection,name:mrp_bom_priority.selection__mrp_bom__priority__0
+msgid "Low"
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields.selection,name:mrp_bom_priority.selection__mrp_bom__priority__1
+msgid "Normal"
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields,field_description:mrp_bom_priority.field_mrp_bom__priority
+msgid "Priority"
+msgstr ""
+
+#. module: mrp_bom_priority
+#: model:ir.model.fields.selection,name:mrp_bom_priority.selection__mrp_bom__priority__3
+msgid "Very High"
+msgstr ""
