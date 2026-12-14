@@ -6,70 +6,86 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_product_characterisation
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_bom_search
+#, fuzzy
 msgid "BoM for finished product"
-msgstr ""
+msgstr "LdM para produto acabado"
 
 #. module: mrp_product_characterisation
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_bom_search
+#, fuzzy
 msgid "BoM for intermediate product"
-msgstr ""
+msgstr "LdM para produto intermedio"
 
 #. module: mrp_product_characterisation
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_product_product_search
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_product_template_search
+#, fuzzy
 msgid "Components Products"
-msgstr ""
+msgstr "Produtos compoñentes"
 
 #. module: mrp_product_characterisation
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_product_product_search
 #: model_terms:ir.ui.view,arch_db:mrp_product_characterisation.view_mrp_product_template_search
+#, fuzzy
 msgid "Intermediates Products"
-msgstr ""
+msgstr "Produtos intermedios"
 
 #. module: mrp_product_characterisation
 #: model:ir.model.fields,field_description:mrp_product_characterisation.field_product_product__is_component
 #: model:ir.model.fields,field_description:mrp_product_characterisation.field_product_template__is_component
+#, fuzzy
 msgid "Is Component"
-msgstr ""
+msgstr "É compoñente"
 
 #. module: mrp_product_characterisation
 #: model:ir.model.fields,field_description:mrp_product_characterisation.field_product_product__is_intermediate
 #: model:ir.model.fields,field_description:mrp_product_characterisation.field_product_template__is_intermediate
+#, fuzzy
 msgid "Is Intermediate"
-msgstr ""
+msgstr "É intermedio"
 
 #. module: mrp_product_characterisation
 #: model:ir.model.fields,help:mrp_product_characterisation.field_product_product__is_component
 #: model:ir.model.fields,help:mrp_product_characterisation.field_product_template__is_component
+#, fuzzy
 msgid ""
 "Is component a product which has no BoM based on it +              is used "
 "in a BoM line"
 msgstr ""
+"É compoñente un produto que non ten ningunha LdM baseada nel + úsase nunha "
+"liña de LdM"
 
 #. module: mrp_product_characterisation
 #: model:ir.model.fields,help:mrp_product_characterisation.field_product_product__is_intermediate
 #: model:ir.model.fields,help:mrp_product_characterisation.field_product_template__is_intermediate
+#, fuzzy
 msgid ""
 "Is intermediate a product which has a BoM based on it +              is used"
 " in a BoM line"
 msgstr ""
+"É intermedio un produto que ten unha LdM baseada nel + úsase nunha liña de "
+"LdM"
 
 #. module: mrp_product_characterisation
 #: model:ir.model,name:mrp_product_characterisation.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: mrp_product_characterisation
 #: model:ir.model,name:mrp_product_characterisation.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
