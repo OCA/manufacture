@@ -93,7 +93,7 @@ class TestMrpBomComponentMassChange(TransactionCase):
         self.assertEqual(len(line_2), 1)
         self.assertEqual(line_1.product_qty, 7.0)
         self.assertEqual(line_2.product_qty, 7.0)
-        self.assertEqual(line_1.product_uom_id, self.uom_unit)
+        self.assertEqual(line_1.uom_id, self.uom_unit)
         self.assertFalse(self._component_lines(self.bom_1, self.component))
         self.assertFalse(self._component_lines(self.bom_2, self.component))
         self.assertEqual(
@@ -111,7 +111,7 @@ class TestMrpBomComponentMassChange(TransactionCase):
         )
         wizard.action_apply()
         line = self._component_lines(self.bom_1, self.new_component_kg)
-        self.assertEqual(line.product_uom_id, self.uom_kg)
+        self.assertEqual(line.uom_id, self.uom_kg)
         self.assertEqual(line.product_qty, 4.0)
 
     def test_remove_component_selected_boms_only(self):
@@ -176,7 +176,7 @@ class TestMrpBomComponentMassChange(TransactionCase):
             line = self._component_lines(bom, self.new_component)
             self.assertEqual(len(line), 1)
             self.assertEqual(line.product_qty, 3.0)
-            self.assertEqual(line.product_uom_id, self.uom_unit)
+            self.assertEqual(line.uom_id, self.uom_unit)
             self.assertEqual(len(self._component_lines(bom, self.component)), 1)
         self.assertEqual(
             self._component_lines(self.bom_1, self.component).product_qty, 2.0
@@ -197,7 +197,7 @@ class TestMrpBomComponentMassChange(TransactionCase):
         wizard.bom_ids = self.bom_3
         wizard.action_apply()
         line = self._component_lines(self.bom_3, self.new_component_kg)
-        self.assertEqual(line.product_uom_id, self.uom_kg)
+        self.assertEqual(line.uom_id, self.uom_kg)
         self.assertEqual(line.product_qty, 1.5)
 
     def test_add_component_without_filter(self):

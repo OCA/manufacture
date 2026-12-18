@@ -16,7 +16,7 @@ class MrpBomComponentMassChange(models.TransientModel):
         required=True,
         default="replace",
     )
-    new_component_id = fields.Many2one("product.product", string="New Component")
+    new_component_id = fields.Many2one("product.product")
     new_product_qty = fields.Float(
         string="New Quantity", digits="Product Unit", default=1.0
     )
@@ -133,9 +133,7 @@ class MrpBomComponentMassChange(models.TransientModel):
                     "product_id": self.new_component_id.id,
                     "product_qty": self.new_product_qty,
                 }
-                if not line.product_uom_id._has_common_reference(
-                    self.new_component_id.uom_id
-                ):
-                    vals["product_uom_id"] = self.new_component_id.uom_id.id
+                if not line.uom_id._has_common_reference(self.new_component_id.uom_id):
+                    vals["uom_id"] = self.new_component_id.uom_id.id
                 line.write(vals)
         return {"type": "ir.actions.act_window_close"}

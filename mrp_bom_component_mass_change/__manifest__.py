@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "MRP BoM Component Mass Change",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Manufacturing",
     "summary": "Add, replace or remove a component in several BoMs at once",
     "website": "https://github.com/OCA/manufacture",
@@ -11,7 +11,7 @@
     "installable": True,
     "depends": ["mrp"],
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizards/mrp_bom_component_mass_change_views.xml",
         "views/mrp_bom_views.xml",
     ],
