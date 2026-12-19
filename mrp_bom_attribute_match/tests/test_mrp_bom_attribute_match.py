@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 from odoo import Command
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, new_test_user
@@ -288,3 +290,22 @@ class TestMrpBomAttributeMatch(TestMrpBomAttributeMatchBase):
         mo.move_raw_ids.picked = True
         mo.button_mark_done()
         self.assertEqual(mo.state, "done")
+
+    def test_explode_writes_only_dynamic_lines(self):
+        sword_cyan = self.product_sword.product_variant_ids[0]
+        line_model = type(self.env["mrp.bom.line"])
+        written = self.env["mrp.bom.line"]
+        original_write = line_model.write
+
+        def write(records, vals):
+            nonlocal written
+            written |= records
+            return original_write(records, vals)
+
+        with patch.object(line_model, "write", autospec=True, side_effect=write):
+            self.bom_id.explode(sword_cyan, 1)
+        ordinary = self.bom_id.bom_line_ids.filtered(
+            lambda x: not x.component_template_id
+        )
+        self.assertTrue(ordinary)
+        self.assertFalse(written & ordinary)
