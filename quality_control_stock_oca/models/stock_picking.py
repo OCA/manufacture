@@ -54,21 +54,24 @@ class StockPicking(models.Model):
                 picking.passed_inspections + picking.failed_inspections
             )
 
-    def trigger_inspections(self, timings):
+    def trigger_inspections(self, timings, planned_inspections=None):
         """Triggers the creation of or an update on inspections for attached stock moves
 
         :param: timings: list of timings among 'before', 'after' and 'plan_ahead'
+        :param: planned_inspections: inspections created with 'plan_ahead' timing.
+          An 'after' trigger line is skipped for a move that already has one of
+          them with the same test, as it already covers that line.
         """
         self.ensure_one()
-        moves_with_inspections = self.env["stock.move"]
         existing_inspections = self.env["qc.inspection"]._get_existing_inspections(
             self.move_ids
         )
         for inspection in existing_inspections:
             inspection.onchange_object_id()
-            moves_with_inspections += inspection.object_id
-        for operation in self.move_ids - moves_with_inspections:
-            operation.trigger_inspection(timings, self.partner_id)
+        for operation in self.move_ids:
+            operation.trigger_inspection(
+                timings, self.partner_id, planned_inspections=planned_inspections
+            )
 
     def action_cancel(self):
         res = super().action_cancel()
@@ -84,7 +87,7 @@ class StockPicking(models.Model):
         )
         plan_inspections.write({"state": "ready", "date": fields.Datetime.now()})
         for picking in self:
-            picking.trigger_inspections(["after"])
+            picking.trigger_inspections(["after"], planned_inspections=plan_inspections)
         return res
 
     def _create_backorder(self, backorder_moves=None):

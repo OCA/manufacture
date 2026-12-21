@@ -25,7 +25,7 @@ class StockMove(models.Model):
     def _get_partner_for_trigger_line(self):
         return self.picking_id.partner_id
 
-    def trigger_inspection(self, timings, partner=False):
+    def trigger_inspection(self, timings, partner=False, planned_inspections=None):
         @lru_cache
         def get_qc_trigger(picking_type):
             return (
@@ -55,7 +55,15 @@ class StockMove(models.Model):
                         qc_trigger, timings, self.product_id.sudo(), partner=partner
                     )
                 )
+        planned_tests = (
+            (planned_inspections or inspection_model)
+            .filtered(lambda i: i.object_id == self)
+            .test
+        )
         for trigger_line in _filter_trigger_lines(trigger_lines):
+            if trigger_line.timing == "after" and trigger_line.test in planned_tests:
+                # The plan ahead inspection already covers this trigger line
+                continue
             date = False
             if trigger_line.timing in ["before", "plan_ahead"]:
                 # To pass scheduled date to the generated inspection

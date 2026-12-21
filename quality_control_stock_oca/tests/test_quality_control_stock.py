@@ -2,6 +2,7 @@
 # Copyright 2018 Simone Rubino - Agile Business Group
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo import Command
 from odoo.tests import Form, new_test_user
 from odoo.tools import mute_logger
 
@@ -499,3 +500,110 @@ class TestQualityControlStockOca(TestQualityControlOcaBase):
             1,
             "Created inspections for lot2 must be equal to 1.",
         )
+
+    def _create_receipt_with_triggers(self, trigger_lines_vals):
+        """Create a receipt of a new product with the given QC trigger lines.
+
+        :param trigger_lines_vals: list of (test, timing) tuples
+        """
+        picking_type_in = self.env.ref("stock.picking_type_in")
+        trigger_in = self.qc_trigger_model.search(
+            [("picking_type_id", "=", picking_type_in.id)]
+        )
+        product = self.env["product.product"].create(
+            {"name": "Test product receipt", "is_storable": True}
+        )
+        product.qc_triggers = [
+            Command.create(
+                {"trigger": trigger_in.id, "test": test.id, "timing": timing}
+            )
+            for test, timing in trigger_lines_vals
+        ]
+        picking_form = Form(
+            self.env["stock.picking"]
+            .with_user(self.user)
+            .with_context(default_picking_type_id=picking_type_in.id)
+        )
+        picking_form.partner_id = self.partner1
+        with picking_form.move_ids.new() as move_form:
+            move_form.product_id = product
+            move_form.product_uom_qty = 3
+        return picking_form.save()
+
+    def _validate_receipt(self, receipt):
+        receipt.move_ids.quantity = 3
+        receipt.button_validate()
+        self.assertEqual(receipt.state, "done")
+
+    @mute_logger("odoo.models.unlink")
+    def test_inspection_receipt_before_and_after_timing(self):
+        """A product received with a 'before' and an 'after' control must get
+        one inspection when the receipt is confirmed and another one when it
+        is validated."""
+        test_after = self.test.copy({"name": "Generic Test (after)"})
+        receipt = self._create_receipt_with_triggers(
+            [(self.test, "before"), (test_after, "after")]
+        )
+        # Confirming the receipt creates only the 'before' inspection
+        receipt.action_confirm()
+        self.assertEqual(receipt.created_inspections, 1)
+        inspection_before = receipt.qc_inspections_ids
+        self.assertEqual(inspection_before.test, self.test)
+        self.assertEqual(inspection_before.state, "ready")
+        self.assertEqual(inspection_before.object_id, receipt.move_ids)
+        # Validating the receipt creates the 'after' inspection
+        self._validate_receipt(receipt)
+        self.assertEqual(receipt.created_inspections, 2)
+        inspection_after = receipt.qc_inspections_ids - inspection_before
+        self.assertEqual(inspection_after.test, test_after)
+        self.assertEqual(inspection_after.state, "ready")
+        self.assertEqual(inspection_after.object_id, receipt.move_ids)
+        self.assertEqual(inspection_after.qty, 3)
+
+    @mute_logger("odoo.models.unlink")
+    def test_inspection_receipt_before_and_after_timing_same_test(self):
+        """The same test as 'before' and 'after' control creates two
+        inspections: one on confirmation and another one on validation."""
+        receipt = self._create_receipt_with_triggers(
+            [(self.test, "before"), (self.test, "after")]
+        )
+        receipt.action_confirm()
+        self.assertEqual(receipt.created_inspections, 1)
+        self._validate_receipt(receipt)
+        self.assertEqual(receipt.created_inspections, 2)
+        self.assertEqual(receipt.qc_inspections_ids.test, self.test)
+
+    @mute_logger("odoo.models.unlink")
+    def test_inspection_receipt_plan_ahead_and_after_timing_same_test(self):
+        """The plan ahead inspection already covers an 'after' control with the
+        same test, so no other inspection is created on validation."""
+        receipt = self._create_receipt_with_triggers(
+            [(self.test, "plan_ahead"), (self.test, "after")]
+        )
+        receipt.action_confirm()
+        self.assertEqual(receipt.created_inspections, 1)
+        inspection = receipt.qc_inspections_ids
+        self.assertEqual(inspection.state, "plan")
+        self._validate_receipt(receipt)
+        self.assertEqual(receipt.created_inspections, 1)
+        self.assertEqual(receipt.qc_inspections_ids, inspection)
+        self.assertEqual(inspection.state, "ready")
+
+    @mute_logger("odoo.models.unlink")
+    def test_inspection_receipt_plan_ahead_and_after_timing_different_test(self):
+        """A plan ahead inspection does not prevent the creation of an 'after'
+        inspection with a different test."""
+        test_after = self.test.copy({"name": "Generic Test (after)"})
+        receipt = self._create_receipt_with_triggers(
+            [(self.test, "plan_ahead"), (test_after, "after")]
+        )
+        receipt.action_confirm()
+        self.assertEqual(receipt.created_inspections, 1)
+        inspection_plan = receipt.qc_inspections_ids
+        self.assertEqual(inspection_plan.state, "plan")
+        self._validate_receipt(receipt)
+        self.assertEqual(receipt.created_inspections, 2)
+        self.assertEqual(inspection_plan.state, "ready")
+        inspection_after = receipt.qc_inspections_ids - inspection_plan
+        self.assertEqual(inspection_after.test, test_after)
+        self.assertEqual(inspection_after.state, "ready")
