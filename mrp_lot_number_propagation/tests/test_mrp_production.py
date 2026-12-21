@@ -83,7 +83,7 @@ class TestMrpProduction(Common):
         self._update_stock_component_qty(self.order)
         self.order.action_confirm()
         self._set_qty_done(self.order)
-        self.order.button_mark_done()
+        self.order.with_context(skip_consumption=True).button_mark_done()
         self.assertEqual(self.order.lot_producing_ids.name, self.LOT_NAME)
 
     def test_order_post_inventory_lot_already_exists_but_not_used(self):
@@ -100,7 +100,7 @@ class TestMrpProduction(Common):
                 "name": self.order.propagated_lot_producing,
             }
         )
-        self.order.button_mark_done()
+        self.order.with_context(skip_consumption=True).button_mark_done()
         self.assertEqual(self.order.lot_producing_ids, existing_lot)
 
     def test_order_post_inventory_lot_already_exists_and_used(self):
@@ -125,7 +125,7 @@ class TestMrpProduction(Common):
             lot=existing_lot,
         )
         with self.assertRaisesRegex(UserError, "already exists and has been used"):
-            self.order.button_mark_done()
+            self.order.with_context(skip_consumption=True).button_mark_done()
 
     def _assign_finished_lot(self, order, lot):
         """Assign a finished lot to the order, bypassing the write guard."""
@@ -221,7 +221,7 @@ class TestMrpProduction(Common):
         )
         self.assertTrue(existing_lot.quant_ids)
         self.assertFalse(existing_lot.product_qty)
-        self.order.button_mark_done()
+        self.order.with_context(skip_consumption=True).button_mark_done()
         self.assertEqual(self.order.lot_producing_ids, existing_lot)
 
     def test_confirm_with_variant_ok(self):
@@ -273,11 +273,9 @@ class TestMrpProduction(Common):
         order = self._create_order(self.bom_product_product, self.bom, qty=5)
         self._update_stock_component_qty(order)
         order.action_confirm()
-        tracked_moves = order.move_raw_ids.filtered(
-            lambda mv: mv.product_id.tracking != "none"
-        )
+        tracked_moves = order.move_raw_ids.filtered(lambda mv: mv.product_id.tracking)
         self.assertTrue(len(tracked_moves) > 1)
-        res = order.button_mark_done()
+        res = order.with_context(skip_consumption=True).button_mark_done()
         self.assertEqual(type(res), dict)
         self.assertEqual(res["res_model"], "mrp.production.serials")
 
@@ -315,7 +313,7 @@ class TestMrpProduction(Common):
         )
 
         # Mark done again, now that serials are assigned
-        order.button_mark_done()
+        order.with_context(skip_consumption=True).button_mark_done()
         self.assertEqual(order.state, "done")
         # All propagated serial names are displayed on the MO, also when
         #  several serials are produced

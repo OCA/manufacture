@@ -10,7 +10,7 @@ from .common import Common
 class TestMrpBom(Common):
     def test_bom_display_lot_number_propagation(self):
         self.assertTrue(self.bom.display_lot_number_propagation)
-        self.bom.product_tmpl_id.tracking = "none"
+        self.bom.product_tmpl_id.tracking = None
         self.assertFalse(self.bom.display_lot_number_propagation)
 
     def test_bom_line_check_propagate_lot_number_not_tracked(self):
@@ -57,7 +57,7 @@ class TestMrpBom(Common):
             form.save()
         # Reset the tracking on the finished product
         with self.assertRaisesRegex(ValidationError, "A BoM propagating"):
-            self.bom.product_tmpl_id.tracking = "none"
+            self.bom.product_tmpl_id.tracking = None
 
     def test_reset_tracking_on_bom_component(self):
         # Configure the BoM to propagate the lot/SN
@@ -69,4 +69,4 @@ class TestMrpBom(Common):
             form.save()
         # Reset the tracking on the component which propagates the SN
         with self.assertRaisesRegex(ValidationError, "This component is"):
-            self.line_tracked_by_sn.product_id.tracking = "none"
+            self.line_tracked_by_sn.product_id.tracking = None

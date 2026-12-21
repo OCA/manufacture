@@ -1,7 +1,7 @@
 # Copyright 2022 Camptocamp SA
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -23,10 +23,10 @@ class MrpBom(models.Model):
         "type",
         "product_tmpl_id.tracking",
         "product_qty",
-        "product_uom_id",
+        "uom_id",
         "bom_line_ids.product_id.tracking",
         "bom_line_ids.product_qty",
-        "bom_line_ids.product_uom_id",
+        "bom_line_ids.uom_id",
     )
     def _compute_display_lot_number_propagation(self):
         """Check if a lot number can be propagated.
@@ -43,11 +43,8 @@ class MrpBom(models.Model):
             bom.display_lot_number_propagation = (
                 bom.type in self._get_lot_number_propagation_bom_types()
                 and bom.product_tmpl_id.tracking == "serial"
-                and tools.float_compare(
-                    bom.product_qty, 1, precision_rounding=bom.product_uom_id.rounding
-                )
-                == 0
-                and bom.product_uom_id == uom_unit
+                and bom.uom_id.compare(bom.product_qty, 1) == 0
+                and bom.uom_id == uom_unit
                 and bom._has_tracked_product_to_propagate()
             )
 
@@ -60,11 +57,8 @@ class MrpBom(models.Model):
         for line in self.bom_line_ids:
             if (
                 line.product_id.tracking == "serial"
-                and tools.float_compare(
-                    line.product_qty, 1, precision_rounding=line.product_uom_id.rounding
-                )
-                == 0
-                and line.product_uom_id == uom_unit
+                and line.uom_id.compare(line.product_qty, 1) == 0
+                and line.uom_id == uom_unit
             ):
                 return True
         return False

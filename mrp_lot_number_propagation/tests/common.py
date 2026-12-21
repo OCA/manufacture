@@ -24,7 +24,7 @@ class Common(common.TransactionCase):
             lambda o: o.product_id == cls.product_tracked_by_sn
         )
         cls.line_no_tracking = cls.bom.bom_line_ids.filtered(
-            lambda o: o.product_id.tracking == "none"
+            lambda o: not o.product_id.tracking
         )[:1]
 
     @classmethod
@@ -83,7 +83,6 @@ class Common(common.TransactionCase):
             {
                 "product_tmpl_id": cls.bom_product_template.id,
                 "product_qty": 1.0,
-                "consumption": "flexible",
             }
         )
         cls.env["mrp.bom.line"].create(

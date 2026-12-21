@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
 
-from odoo import api, fields, models, tools
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -63,12 +63,10 @@ class MrpProduction(models.Model):
             lambda ln: (
                 ln.lot_id
                 and ln.product_id.tracking == "serial"
-                and tools.float_compare(
-                    ln.quantity, 1, precision_rounding=ln.product_uom_id.rounding
-                )
-                == 0
+                and ln.uom_id.compare(ln.quantity, 1) == 0
             )
         )
+
         return list(dict.fromkeys(lines.mapped("lot_id.name")))
 
     def _set_lot_number_propagation_data_from_bom(self):
@@ -100,11 +98,25 @@ class MrpProduction(models.Model):
             else:
                 propagate_move.propagate_lot_number = True
 
-    def pre_button_mark_done(self):
-        # Pre-assign the finished serials from the reserved components serials.
-        # So serials are not generated
+    def button_mark_done(self):
+        # Since 20.0, core generates missing lots at the very beginning of
+        # button_mark_done, before pre_button_mark_done: propagate them first.
         self._create_and_assign_propagated_lot_number()
-        return super().pre_button_mark_done()
+        missing = self.filtered(
+            lambda mo: mo.is_lot_number_propagated and not mo.lot_producing_ids
+        )
+        if missing:
+            # Several units to produce: let the user confirm the serials
+            if len(self) == 1 and self.product_uom_qty > 1:
+                return self.action_generate_serial()
+            raise UserError(
+                self.env._(
+                    "Cannot propagate the lot/serial number for: %s. Please reserve "
+                    "or set the serial numbers first.",
+                    ", ".join(missing.mapped("display_name")),
+                )
+            )
+        return super().button_mark_done()
 
     def _create_and_assign_propagated_lot_number(self):
         for order in self:
@@ -123,8 +135,10 @@ class MrpProduction(models.Model):
             if sorted(order.lot_producing_ids.mapped("name")) == sorted(lot_names):
                 continue
             finish_moves = order.move_finished_ids.filtered(
-                lambda mv, mo=order: mv.product_id == mo.product_id
-                and mv.state not in ("done", "cancel")
+                lambda mv, mo=order: (
+                    mv.product_id == mo.product_id
+                    and mv.state not in ("done", "cancel")
+                )
             )
             if finish_moves and finish_moves.quantity and not finish_moves.picked:
                 lots = order._create_or_get_propagated_lots(lot_names)
@@ -156,14 +170,7 @@ class MrpProduction(models.Model):
             # (internal locations + company-owned transit locations):
             # leftover quants in other locations (inventory loss,
             # production, ...) do not block the lot reuse.
-            if (
-                tools.float_compare(
-                    lot.product_qty,
-                    0,
-                    precision_rounding=lot.product_uom_id.rounding,
-                )
-                > 0
-            ):
+            if lot.uom_id.compare(lot.product_qty, 0) > 0:
                 raise UserError(
                     self.env._(
                         "Lot/Serial number %s already exists and has been used. "
