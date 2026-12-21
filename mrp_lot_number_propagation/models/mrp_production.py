@@ -120,13 +120,6 @@ class MrpProduction(models.Model):
                     ],
                     limit=1,
                 )
-                if lot.quant_ids:
-                    raise UserError(
-                        _(
-                            "Lot/Serial number %s already exists and has been used. "
-                            "Unable to propagate it."
-                        )
-                    )
                 if not lot:
                     lot = self.env["stock.production.lot"].create(
                         {
@@ -134,6 +127,26 @@ class MrpProduction(models.Model):
                             "company_id": order.company_id.id,
                             "name": order.propagated_lot_producing,
                         }
+                    )
+                # Block the propagation if the lot is still on hand.
+                # `product_qty` is the lot on hand quantity computed by core
+                # (internal locations + company-owned transit locations):
+                # leftover quants in other locations (inventory loss,
+                # production, ...) do not block the lot reuse.
+                if (
+                    tools.float_compare(
+                        lot.product_qty,
+                        0,
+                        precision_rounding=lot.product_uom_id.rounding,
+                    )
+                    > 0
+                ):
+                    raise UserError(
+                        _(
+                            "Lot/Serial number %s already exists and has been used. "
+                            "Unable to propagate it."
+                        )
+                        % lot.name
                     )
                 order.with_context(lot_propagation=True).lot_producing_id = lot
 
