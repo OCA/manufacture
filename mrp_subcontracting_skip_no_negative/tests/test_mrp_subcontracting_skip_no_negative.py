@@ -114,6 +114,31 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
         self.subcontracting_receipt.sudo().button_validate()
         self.assertEqual(self.subcontracting_receipt.state, "done")
 
+    def test_mrp_subcontracting_finished_product_in_production_location(self):
+        """Finished product in the production location splits the finished move."""
+        receipt_move = self.subcontracting_receipt.move_ids
+        receipt_move.product_uom_qty = 10.0
+        self._create_stock_quant(self.comp1, 10)
+        self._create_stock_quant(self.comp2, 10)
+        self.env["stock.quant"]._update_available_quantity(
+            self.finished, self.finished.property_stock_production, 4.0
+        )
+        self.subcontracting_receipt.action_confirm()
+        self.subcontracting_receipt.sudo().button_validate()
+        self.assertEqual(self.subcontracting_receipt.state, "done")
+        production = receipt_move._get_subcontract_production()
+        self.assertEqual(production.state, "done")
+        self.assertEqual(
+            sorted(production.move_finished_ids.move_line_ids.mapped("quantity")),
+            [4.0, 6.0],
+        )
+        self.assertEqual(
+            self.env["stock.quant"]._get_available_quantity(
+                self.finished, self.subcontractor_location, allow_negative=True
+            ),
+            0.0,
+        )
+
     def test_mrp_subcontracting_allow_negative_stock(self):
         """If subcontractor location allows negative stock, receipt is allowed."""
         self.subcontractor_location.allow_negative_stock = True
