@@ -1,7 +1,3 @@
-.. image:: https://odoo-community.org/readme-banner-image
-   :target: https://odoo-community.org/get-involved?utm_source=readme
-   :alt: Odoo Community Association
-
 ===============
 MRP Multi Level
 ===============
@@ -17,7 +13,7 @@ MRP Multi Level
 .. |badge1| image:: https://img.shields.io/badge/maturity-Production%2FStable-green.png
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
-.. |badge2| image:: https://img.shields.io/badge/license-LGPL--3-blue.png
+.. |badge2| image:: https://img.shields.io/badge/licence-LGPL--3-blue.png
     :target: http://www.gnu.org/licenses/lgpl-3.0-standalone.html
     :alt: License: LGPL-3
 .. |badge3| image:: https://img.shields.io/badge/github-OCA%2Fmanufacture-lightgray.png?logo=github
@@ -80,6 +76,10 @@ To manually run the MRP scheduler:
 
 1. Go to *Manufacturing > Planning > Run MRP Multi Level*.
 2. On the wizard click *Run MRP*.
+
+To check when the MRP scheduler last finished for an area, go to
+*Manufacturing > Configuration > MRP Areas* and look at *Last Successful
+Run*. The date does not change if a run fails or is interrupted.
 
 To launch replenishment orders (moves, purchases, production orders...):
 
