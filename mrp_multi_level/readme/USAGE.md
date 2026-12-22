@@ -3,6 +3,10 @@ To manually run the MRP scheduler:
 1.  Go to *Manufacturing \> Planning \> Run MRP Multi Level*.
 2.  On the wizard click *Run MRP*.
 
+To check when the MRP scheduler last finished for an area, go to
+*Manufacturing \> Configuration \> MRP Areas* and look at *Last Successful
+Run*. The date does not change if a run fails or is interrupted.
+
 To launch replenishment orders (moves, purchases, production orders...):
 
 1.  Go to *Manufacturing \> Planning \> MRP Inventory*.

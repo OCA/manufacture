@@ -22,6 +22,7 @@
                                 invisible="supply_method != 'buy'"
                             />
                             <field name="date" />
+                            <field name="create_date" />
                         </group>
                         <group>
                             <field name="initial_on_hand_qty" />
@@ -87,6 +88,7 @@
                 <field name="supply_method" />
                 <field name="main_supplier_id" optional="hide" />
                 <field name="running_availability" />
+                <field name="create_date" optional="hide" />
             </list>
         </field>
     </record>

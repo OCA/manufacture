@@ -942,6 +942,12 @@ class MultiLevelMrp(models.TransientModel):
             self._init_mrp_inventory(product_mrp_area)
         logger.info("End MRP final process")
 
+    @api.model
+    def _update_last_successful_run_date(self, mrp_areas):
+        if not mrp_areas:
+            mrp_areas = self.env["mrp.area"].search([])
+        mrp_areas.write({"last_successful_run_date": fields.Datetime.now()})
+
     def run_mrp_multi_level(self):
         self._mrp_cleanup(self.mrp_area_ids)
         mrp_lowest_llc = self._low_level_code_calculation()
@@ -949,6 +955,7 @@ class MultiLevelMrp(models.TransientModel):
         self._mrp_initialisation(self.mrp_area_ids)
         self._mrp_calculation(mrp_lowest_llc, self.mrp_area_ids)
         self._mrp_final_process(self.mrp_area_ids)
+        self._update_last_successful_run_date(self.mrp_area_ids)
         # Open MRP inventory screen to show result if manually run:
         # Done as sudo to allow non-admin users to read the action.
         action = self.env.ref("mrp_multi_level.mrp_inventory_action")
