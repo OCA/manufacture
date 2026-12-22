@@ -25,8 +25,10 @@ class MrpProduction(models.Model):
         """
         snapshot = {}
         productions = self.filtered(
-            lambda p: p.state not in ("done", "cancel")
-            and p.picking_type_id.push_mto_qty_to_dest_moves
+            lambda p: (
+                p.state not in ("done", "cancel")
+                and p.picking_type_id.push_mto_qty_to_dest_moves
+            )
         )
         for key, prods in groupby(
             productions, key=lambda p: p.production_group_id.id or f"mo-{p.id}"
@@ -97,8 +99,10 @@ class MrpProduction(models.Model):
     def _action_cancel(self):
         to_push = []
         for production in self.filtered(
-            lambda p: p.state not in ("done", "cancel")
-            and p.picking_type_id.push_mto_qty_to_dest_moves
+            lambda p: (
+                p.state not in ("done", "cancel")
+                and p.picking_type_id.push_mto_qty_to_dest_moves
+            )
         ):
             siblings = production.production_group_id.production_ids - self
             if not siblings.filtered(lambda p: p.state != "cancel"):

@@ -13,9 +13,11 @@ class StockMove(models.Model):
         another manufacturing order are left untouched.
         """
         return self.filtered(
-            lambda m: m.state not in ("done", "cancel")
-            and not m.raw_material_production_id
-            and m.id not in visited_ids
+            lambda m: (
+                m.state not in ("done", "cancel")
+                and not m.raw_material_production_id
+                and m.id not in visited_ids
+            )
         )
 
     def _push_mto_qty(self, qty, uom):
