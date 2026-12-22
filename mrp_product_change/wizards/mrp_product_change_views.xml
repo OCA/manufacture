@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Tecnativa - Carlos Dauden
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html). -->
+<odoo>
+    <record id="mrp_product_change_view_form" model="ir.ui.view">
+        <field name="model">mrp.product.change</field>
+        <field name="arch" type="xml">
+            <form>
+                <div class="alert alert-info mb-0" role="alert">
+                    Changing creates a done manufacturing order that consumes the
+                    current stock and produces the new one, so the old and the new
+                    lots/serial numbers stay linked.
+                </div>
+                <group>
+                    <group string="Current">
+                        <field name="company_id" invisible="1" />
+                        <field name="quant_id_domain" invisible="1" />
+                        <field
+                            name="quant_id"
+                            domain="quant_id_domain"
+                            options="{'no_create': True}"
+                        />
+                        <field name="product_id" />
+                        <field
+                            name="lot_id"
+                            groups="stock.group_production_lot"
+                            invisible="not lot_id"
+                        />
+                        <field
+                            name="location_id"
+                            groups="stock.group_stock_multi_locations"
+                        />
+                        <label for="quantity" />
+                        <div class="o_row">
+                            <field name="quantity" />
+                            <field name="product_uom_id" groups="uom.group_uom" />
+                        </div>
+                    </group>
+                    <group string="New">
+                        <field name="new_product_id" options="{'no_create': True}" />
+                        <field name="new_product_tracking" invisible="1" />
+                        <field
+                            name="new_lot_name"
+                            groups="stock.group_production_lot"
+                            invisible="new_product_tracking == 'none'"
+                            required="new_product_tracking != 'none'"
+                        />
+                        <field
+                            name="location_dest_id"
+                            groups="stock.group_stock_multi_locations"
+                            options="{'no_create': True}"
+                        />
+                        <field name="picking_type_id" options="{'no_create': True}" />
+                        <field name="new_product_cost_method" invisible="1" />
+                        <field
+                            name="extra_cost"
+                            invisible="new_product_cost_method == 'standard'"
+                        />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        string="Change"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button
+                        string="Cancel"
+                        class="btn-secondary"
+                        special="cancel"
+                        data-hotkey="x"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_mrp_product_change_quant" model="ir.actions.act_window">
+        <field name="name">Change Product or Lot/Serial Number</field>
+        <field name="res_model">mrp.product.change</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_quant" />
+        <field name="binding_view_types">list</field>
+        <field name="groups_id" eval="[Command.link(ref('mrp.group_mrp_user'))]" />
+    </record>
+    <record id="action_mrp_product_change_lot" model="ir.actions.act_window">
+        <field name="name">Change Product or Lot/Serial Number</field>
+        <field name="res_model">mrp.product.change</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="stock.model_stock_lot" />
+        <field name="binding_view_types">list,form</field>
+        <field name="groups_id" eval="[Command.link(ref('mrp.group_mrp_user'))]" />
+    </record>
+</odoo>
