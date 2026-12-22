@@ -16,6 +16,7 @@ class MrpProduction(models.Model):
         "state",
         "bom_id",
         "bom_id.bom_line_ids",
+        "bom_id.bom_line_ids.product_id",
         "bom_id.bom_line_ids.product_qty",
         "bom_id.bom_line_ids.operation_id",
         "bom_id.byproduct_ids",
@@ -23,6 +24,7 @@ class MrpProduction(models.Model):
         "bom_id.byproduct_ids.operation_id",
         "bom_id.operation_ids",
         "move_raw_ids.bom_line_id",
+        "move_raw_ids.product_id",
         "move_raw_ids.state",
         "move_raw_ids.operation_id",
         "move_raw_ids.product_uom_qty",
@@ -50,15 +52,16 @@ class MrpProduction(models.Model):
 
         Verifies the following things:
         (1) the set of BoM lines covered by raw moves,
-        (2) the set of operations covered by work orders,
-        (3) each raw move's demand quantity against the BoM line quantity scaled
+        (2) each raw move's ``product_id`` against its BoM line ``product_id``,
+        (3) the set of operations covered by work orders,
+        (4) each raw move's demand quantity against the BoM line quantity scaled
             to the MO qty,
-        (4) each raw move's ``operation_id`` against the current ``operation_id``
+        (5) each raw move's ``operation_id`` against the current ``operation_id``
             on its BoM line,
-        (5) the set of BoM by-products covered by finished moves,
-        (6) each by-product move's demand quantity against the BoM by-product quantity
+        (6) the set of BoM by-products covered by finished moves,
+        (7) each by-product move's demand quantity against the BoM by-product quantity
             scaled to the MO qty,
-        (7) each by-product move's ``operation_id`` against the current ``operation_id``
+        (8) each by-product move's ``operation_id`` against the current ``operation_id``
             on its BoM by-product.
 
         Override this method to add or replace alignment checks. Always call
@@ -82,45 +85,57 @@ class MrpProduction(models.Model):
             lambda m: m.state != "cancel" and m.bom_line_id
         )
         if bom_line_ids != set(active_moves.bom_line_id.ids):
+            products = (
+                bom.bom_line_ids.filtered(
+                    lambda bl: bl.id not in active_moves.bom_line_id.ids
+                ).product_id
+                | active_moves.filtered(
+                    lambda m: m.bom_line_id.id not in bom_line_ids
+                ).product_id
+            )
             return self.env._(
                 f"The components of MO {mo_name} are not aligned with the current "
-                f"BoM configuration."
+                f"BoM configuration: {', '.join(products.mapped('display_name'))}."
             )
+        for move in active_moves:
+            if move.product_id != move.bom_line_id.product_id:
+                return self.env._(
+                    f"The components of MO {mo_name} are not aligned with the current "
+                    f"BoM configuration."
+                )
         for move in active_moves:
             bom_line = move.bom_line_id
             expected_qty = bom_line.product_uom_id._compute_quantity(
                 bom_line.product_qty * factor, move.product_uom
             )
-            if (
-                float_compare(
-                    move.product_uom_qty,
-                    expected_qty,
-                    precision_rounding=move.product_uom.rounding,
-                )
-                != 0
+            if not self._is_bom_qty_aligned(
+                move.product_uom_qty, expected_qty, move.product_uom
             ):
                 return self.env._(
                     f"The component quantities of MO {mo_name} are not aligned "
-                    f"with the current BoM configuration."
+                    f"with the current BoM configuration: "
+                    f"{move.product_id.display_name}."
                 )
         for move in active_moves:
             if move.operation_id != move.bom_line_id.operation_id:
                 return self.env._(
                     f"The 'Consumed in Operation' for components of MO {mo_name} "
-                    f"is not aligned with the current BoM configuration."
+                    f"is not aligned with the current BoM configuration: "
+                    f"{move.product_id.display_name}."
                 )
 
         # --- Operation checks ---
-        bom_operation_ids = set(bom.operation_ids.ids)
-        wo_operation_ids = set(
-            self.workorder_ids.filtered(
-                lambda w: w.state != "cancel" and w.operation_id
-            ).operation_id.ids
-        )
-        if bom_operation_ids != wo_operation_ids:
+        bom_operations = bom.operation_ids
+        wo_operations = self.workorder_ids.filtered(
+            lambda w: w.state != "cancel" and w.operation_id
+        ).operation_id
+        if set(bom_operations.ids) != set(wo_operations.ids):
+            diff_operations = (bom_operations | wo_operations) - (
+                bom_operations & wo_operations
+            )
             return self.env._(
                 f"The operations of MO {mo_name} are not aligned with the current "
-                f"BoM configuration."
+                f"BoM configuration: {', '.join(diff_operations.mapped('name'))}."
             )
 
         # --- By-product checks ---
@@ -128,35 +143,52 @@ class MrpProduction(models.Model):
             lambda m: m.state != "cancel" and m.byproduct_id
         )
         if set(bom.byproduct_ids.ids) != set(active_byproduct_moves.byproduct_id.ids):
+            products = (
+                bom.byproduct_ids.filtered(
+                    lambda bp: bp.id not in active_byproduct_moves.byproduct_id.ids
+                ).product_id
+                | active_byproduct_moves.filtered(
+                    lambda m: m.byproduct_id.id not in bom.byproduct_ids.ids
+                ).product_id
+            )
             return self.env._(
                 f"The by-products of MO {mo_name} are not aligned with the current "
-                f"BoM configuration."
+                f"BoM configuration: {', '.join(products.mapped('display_name'))}."
             )
         for move in active_byproduct_moves:
             byproduct = move.byproduct_id
             expected_qty = byproduct.product_uom_id._compute_quantity(
                 byproduct.product_qty * factor, move.product_uom
             )
-            if (
-                float_compare(
-                    move.product_uom_qty,
-                    expected_qty,
-                    precision_rounding=move.product_uom.rounding,
-                )
-                != 0
+            if not self._is_bom_qty_aligned(
+                move.product_uom_qty, expected_qty, move.product_uom
             ):
                 return self.env._(
                     f"The by-product quantities of MO {mo_name} are not aligned "
-                    f"with the current BoM configuration."
+                    f"with the current BoM configuration: "
+                    f"{move.product_id.display_name}."
                 )
         for move in active_byproduct_moves:
             if move.operation_id != move.byproduct_id.operation_id:
                 return self.env._(
                     f"The 'Produced in Operation' for by-products of MO {mo_name} "
-                    f"is not aligned with the current BoM configuration."
+                    f"is not aligned with the current BoM configuration: "
+                    f"{move.product_id.display_name}."
                 )
 
         return False
+
+    def _is_bom_qty_aligned(self, qty, expected_qty, uom):
+        # The stored move demand and the recomputed expected qty are rounded
+        # through different paths, so tolerate a one-unit rounding difference.
+        digits = self.env["decimal.precision"].precision_get("Product Unit of Measure")
+        tolerance = max(uom.rounding, 10**-digits)
+        return (
+            float_compare(
+                abs(qty - expected_qty), tolerance, precision_rounding=tolerance
+            )
+            <= 0
+        )
 
     def action_confirm(self):
         if not self.env.context.get("skip_bom_alignment_check"):
