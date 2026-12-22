@@ -34,16 +34,14 @@ class MrpProduction(models.Model):
             productions, key=lambda p: p.production_group_id.id or f"mo-{p.id}"
         ):
             prods = self.browse(p.id for p in prods)
-            uom = prods[0].product_uom_id
+            uom = prods[0].uom_id
             snapshot[key] = {
                 "group": prods.production_group_id,
                 "uom": uom,
                 "productions_before": prods.production_group_id.production_ids | prods,
                 "dest_moves": prods._push_mto_qty_finished_moves().move_dest_ids,
                 "planned": {
-                    p.id: p.product_uom_id._compute_quantity(
-                        p.product_qty, uom, round=False
-                    )
+                    p.id: p.uom_id._compute_quantity(p.product_qty, uom, round=False)
                     for p in prods
                 },
             }
@@ -81,14 +79,14 @@ class MrpProduction(models.Model):
                 continue
             finished_moves = done_productions._push_mto_qty_finished_moves()
             produced = sum(
-                move.product_uom._compute_quantity(move.quantity, uom, round=False)
+                move.uom_id._compute_quantity(move.quantity, uom, round=False)
                 for move in finished_moves.filtered(lambda m: m.state == "done")
             )
             new_backorders = (
                 data["group"].production_ids - data["productions_before"]
             ).filtered(lambda p: p.state != "cancel")
             backordered = sum(
-                bo.product_uom_id._compute_quantity(bo.product_qty, uom, round=False)
+                bo.uom_id._compute_quantity(bo.product_qty, uom, round=False)
                 for bo in new_backorders
             )
             planned = sum(data["planned"][p.id] for p in done_productions)
@@ -96,7 +94,7 @@ class MrpProduction(models.Model):
             if uom.compare(delta, 0):
                 data["dest_moves"]._push_mto_qty(delta, uom)
 
-    def _action_cancel(self):
+    def action_cancel(self):
         to_push = []
         for production in self.filtered(
             lambda p: (
@@ -109,14 +107,14 @@ class MrpProduction(models.Model):
                 # Standard cancellation (propagate_cancel or MTS fallback)
                 continue
             remaining = production.product_qty - production.qty_produced
-            if production.product_uom_id.compare(remaining, 0) <= 0:
+            if production.uom_id.compare(remaining, 0) <= 0:
                 continue
             # Read destination moves before the cancellation as the link is
             # removed when the finished move is cancelled
             dest_moves = production._push_mto_qty_finished_moves().move_dest_ids
             if dest_moves:
-                to_push.append((dest_moves, -remaining, production.product_uom_id))
-        res = super()._action_cancel()
+                to_push.append((dest_moves, -remaining, production.uom_id))
+        res = super().action_cancel()
         for dest_moves, qty, uom in to_push:
             dest_moves._push_mto_qty(qty, uom)
         return res

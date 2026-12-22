@@ -33,16 +33,15 @@ class TestMrpProductionPushMtoQty(TransactionCase):
                 "is_storable": True,
                 "route_ids": [
                     Command.link(cls.mto_route.id),
-                    Command.link(cls.manufacture_route.id),
+                    # Command.link(cls.manufacture_route.id),
                 ],
             }
         )
         cls.env["mrp.bom"].create(
             {
                 "product_tmpl_id": product.product_tmpl_id.id,
-                "product_uom_id": product.uom_id.id,
+                "uom_id": product.uom_id.id,
                 "product_qty": 1.0,
-                "consumption": "flexible",
                 "type": "normal",
                 "bom_line_ids": [
                     Command.create(
@@ -90,16 +89,27 @@ class TestMrpProductionPushMtoQty(TransactionCase):
         with Form(production) as mo_form:
             mo_form.qty_producing = qty
         action = production.button_mark_done()
-        if isinstance(action, dict) and action.get("res_model") == (
-            "mrp.production.backorder"
-        ):
-            wizard = Form(
-                self.env["mrp.production.backorder"].with_context(**action["context"])
-            ).save()
-            if backorder:
-                wizard.action_backorder()
+        while isinstance(action, dict):
+            res_model = action.get("res_model")
+            if res_model == "mrp.consumption.warning":
+                wizard = Form(
+                    self.env["mrp.consumption.warning"].with_context(
+                        **action["context"]
+                    )
+                ).save()
+                action = wizard.action_confirm()
+            elif res_model == "mrp.production.backorder":
+                wizard = Form(
+                    self.env["mrp.production.backorder"].with_context(
+                        **action["context"]
+                    )
+                ).save()
+                if backorder:
+                    action = wizard.action_backorder()
+                else:
+                    action = wizard.action_close_mo()
             else:
-                wizard.action_close_mo()
+                break
         self.assertEqual(production.state, "done")
         return production.production_group_id.production_ids - group_before - production
 
@@ -218,7 +228,7 @@ class TestMrpProductionPushMtoQty(TransactionCase):
             {
                 "product_id": self.product.id,
                 "product_uom_qty": 10,
-                "product_uom": self.uom_unit.id,
+                "uom_id": self.uom_unit.id,
                 "location_id": self.customer_location.id,
                 "location_dest_id": self.warehouse.lot_stock_id.id,
                 "procure_method": "make_to_order",
@@ -237,9 +247,8 @@ class TestMrpProductionPushMtoQty(TransactionCase):
         self.env["mrp.bom"].create(
             {
                 "product_tmpl_id": parent_product.product_tmpl_id.id,
-                "product_uom_id": parent_product.uom_id.id,
+                "uom_id": parent_product.uom_id.id,
                 "product_qty": 1.0,
-                "consumption": "flexible",
                 "type": "normal",
                 "bom_line_ids": [
                     Command.create({"product_id": self.product.id, "product_qty": 1})

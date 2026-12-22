@@ -56,15 +56,13 @@ class StockMove(models.Model):
             if remaining > 0:
                 applied = remaining
             else:
-                move_qty = move.product_uom._compute_quantity(
+                move_qty = move.uom_id._compute_quantity(
                     move.product_uom_qty, uom, round=False
                 )
                 applied = max(remaining, -move_qty)
             remaining -= applied
-            new_qty = move.product_uom_qty + uom._compute_quantity(
-                applied, move.product_uom
-            )
-            if move.product_uom.compare(new_qty, 0) <= 0:
+            new_qty = move.product_uom_qty + uom._compute_quantity(applied, move.uom_id)
+            if move.uom_id.compare(new_qty, 0) <= 0:
                 new_qty = 0.0
                 to_cancel |= move
             # no_procurement prevents mrp from running a new procurement

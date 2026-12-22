@@ -4,7 +4,7 @@
     "name": "MRP Production Push MTO Quantity",
     "summary": "Push the quantity produced by a manufacturing order "
     "to the demand of the ensuing MTO moves",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "development_status": "Beta",
     "category": "Manufacturing",
     "website": "https://github.com/OCA/manufacture",
