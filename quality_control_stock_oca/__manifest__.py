@@ -5,7 +5,7 @@
 
 {
     "name": "Quality control - Stock (OCA)",
-    "version": "18.0.1.2.0",
+    "version": "18.0.1.3.0",
     "category": "Quality control",
     "license": "AGPL-3",
     "author": "Tecnativa, AvanzOSC, "
@@ -13,10 +13,13 @@
     "website": "https://github.com/OCA/manufacture",
     "depends": ["quality_control_oca", "stock"],
     "data": [
+        "security/ir.model.access.csv",
+        "views/product_template_view.xml",
         "views/qc_inspection_view.xml",
         "views/stock_picking_view.xml",
         "views/stock_production_lot_view.xml",
         "views/qc_trigger_view.xml",
+        "wizard/check_picking_quality.xml",
     ],
     "post_init_hook": "post_init_hook",
     "installable": True,

@@ -1,0 +1,52 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* printing_auto_mrp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: printing_auto_mrp
+#: model:ir.model.fields,field_description:printing_auto_mrp.field_mrp_production__auto_printing_ids
+#: model_terms:ir.ui.view,arch_db:printing_auto_mrp.view_picking_type_form_inherit
+#, fuzzy
+msgid "Auto Printing Configuration"
+msgstr "Configuración de impresión automática"
+
+#. module: printing_auto_mrp
+#: model:ir.model,name:printing_auto_mrp.model_mrp_production
+#, fuzzy
+msgid "Manufacturing Order"
+msgstr "Orde de fabricación"
+
+#. module: printing_auto_mrp
+#: model_terms:ir.ui.view,arch_db:printing_auto_mrp.view_mrp_production_form
+#, fuzzy
+msgid "Print documents"
+msgstr "Imprimir documentos"
+
+#. module: printing_auto_mrp
+#: model:ir.model.fields,field_description:printing_auto_mrp.field_mrp_production__printing_auto_error
+#, fuzzy
+msgid "Printing error"
+msgstr "Erro de impresión"
+
+#. module: printing_auto_mrp
+#: model_terms:ir.ui.view,arch_db:printing_auto_mrp.view_mrp_production_form
+#, fuzzy
+msgid ""
+"Unable to print the documents: the CUPS server is maybe not available, or "
+"printers are not configured properly. Error:"
+msgstr ""
+"Non se puideron imprimir os documentos: pode que o servidor CUPS non estea "
+"dispoñible ou que as impresoras non estean configuradas correctamente. Erro:"

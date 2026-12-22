@@ -3,12 +3,12 @@
 
 {
     "name": "Notes in production orders",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.1",
     "category": "Manufacturing",
     "license": "AGPL-3",
     "author": "OdooMRP team, AvanzOSC, Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/manufacture",
     "depends": ["mrp"],
-    "data": ["views/mrp_production_view.xml"],
+    "data": ["views/mrp_production_view.xml", "views/mrp_production_templates.xml"],
     "installable": True,
 }

@@ -1,0 +1,71 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_line_formula_quantity
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_bom_line_formula_quantity
+#: model:ir.model,name:mrp_bom_line_formula_quantity.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_bom_line_formula_quantity
+#: model:ir.model.fields,help:mrp_bom_line_formula_quantity.field_mrp_bom_line__quantity_formula
+#, fuzzy
+msgid ""
+"Formula to be evaluated when generating the quantity for a production order line.\n"
+"The following values are available:\n"
+"- bom_line: the current BoM line,\n"
+"- operation: the operation where the components areconsumed for current BoM line,\n"
+"- product: the Product of current BoM line,\n"
+"- product_uom: the UoM of the Product of current BoM line,\n"
+"- product_uom_qty: the quantity of the production order line,\n"
+"- production: the production order being created,\n"
+"The computed quantity must be assigned to the `quantity` variable."
+msgstr ""
+"Fórmula que se debe avaliar ao xerar a cantidade dunha liña de orde de "
+"fabricación.\n"
+"Os seguintes valores están dispoñibles:\n"
+"- bom_line: a liña de LdM actual,\n"
+"- operation: a operación na que se consumen os compoñentes para a liña de "
+"LdM actual,\n"
+"- product: o produto da liña de LdM actual,\n"
+"- product_uom: a UdM do produto da liña de LdM actual,\n"
+"- product_uom_qty: a cantidade da liña da orde de fabricación,\n"
+"- production: a orde de fabricación que se está a crear,\n"
+"A cantidade calculada debe asignarse á variable `quantity`."
+
+#. module: mrp_bom_line_formula_quantity
+#: model:ir.model,name:mrp_bom_line_formula_quantity.model_mrp_production
+#, fuzzy
+msgid "Manufacturing Order"
+msgstr "Orde de fabricación"
+
+#. module: mrp_bom_line_formula_quantity
+#: model:ir.model.fields,field_description:mrp_bom_line_formula_quantity.field_mrp_bom_line__quantity_formula
+#, fuzzy
+msgid "Quantity Formula"
+msgstr "Fórmula da cantidade"
+
+#. module: mrp_bom_line_formula_quantity
+#. odoo-python
+#: code:addons/mrp_bom_line_formula_quantity/models/mrp_bom_line.py:0
+#, fuzzy
+msgid ""
+"The formula is invalid. A runtime error occurred during test evaluation: %s"
+msgstr ""
+"A fórmula non é válida. Produciuse un erro en tempo de execución durante a "
+"avaliación da proba: %s"

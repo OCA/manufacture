@@ -8,21 +8,22 @@ msgstr ""
 "Project-Id-Version: manufacture (8.0)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-08-07 06:56+0000\n"
-"PO-Revision-Date: 2015-10-26 16:08+0000\n"
-"Last-Translator: <>\n"
+"PO-Revision-Date: 2026-12-05 22:46+0000\n"
+"Last-Translator: pthn-bs <piethein@boerschappen.nl>\n"
 "Language-Team: Dutch (http://www.transifex.com/oca/OCA-manufacture-8-0/"
 "language/nl/)\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
 msgid "Activate"
-msgstr ""
+msgstr "Activeren"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__active
@@ -35,37 +36,37 @@ msgstr "Actief"
 #: model:ir.model.fields,field_description:mrp_bom_version.field_res_config_settings__group_mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_config_settings_versioning
 msgid "Allow to re-edit BoMs"
-msgstr ""
+msgstr "Opnieuw bewerken van stuklijsten toestaan"
 
 #. module: mrp_bom_version
 #: model:ir.model,name:mrp_bom_version.model_mrp_bom
 msgid "Bill of Material"
-msgstr ""
+msgstr "Stuklijst"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__bom_line_ids
 msgid "BoM Lines"
-msgstr ""
+msgstr "Stuklijstregels"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__type
 msgid "BoM Type"
-msgstr ""
+msgstr "Stuklijst type"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__byproduct_ids
 msgid "By-products"
-msgstr ""
+msgstr "Bijproducten"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__company_id
 msgid "Company"
-msgstr ""
+msgstr "Bedrijf"
 
 #. module: mrp_bom_version
 #: model:ir.model,name:mrp_bom_version.model_res_config_settings
 msgid "Config Settings"
-msgstr ""
+msgstr "Configuratie-instellingen"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__consumption
@@ -81,6 +82,17 @@ msgid ""
 "  * Blocked: only a manager can close a manufacturing order when the BoM "
 "consumption is not respected."
 msgstr ""
+"Bepaalt of je meer of minder componenten mag verbruiken dan de hoeveelheid "
+"die op de stuklijst is vastgelegd:\n"
+"  * Toegestaan: toegestaan voor alle productiegebruikers.\n"
+"  * Toegestaan met waarschuwing: toegestaan voor alle productiegebruikers, "
+"met een overzicht van de verbruiksverschillen bij het afsluiten van de "
+"productieorder.\n"
+"  Let op: bij componenten met Handmatig verbruik, waarbij het verbruik "
+"uitsluitend handmatig wordt geregistreerd, worden waar van toepassing ook "
+"verbruikswaarschuwingen gegeven.\n"
+"  * Geblokkeerd: alleen een manager kan een productieorder afsluiten als het "
+"stuklijstverbruik niet wordt gerespecteerd."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields.selection,name:mrp_bom_version.selection__mrp_bom__state__draft
@@ -92,109 +104,111 @@ msgstr "Concept"
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__consumption
 msgid "Flexible Consumption"
-msgstr ""
+msgstr "Flexibel verbruik"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields.selection,name:mrp_bom_version.selection__mrp_bom__state__historical
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
 msgid "Historical"
-msgstr ""
+msgstr "Historisch"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__historical_date
 msgid "Historical Date"
-msgstr ""
+msgstr "Historische datum"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_id
 msgid ""
 "If a product variant is defined the BOM is available only for this product."
 msgstr ""
+"Als er een productvariant is opgegeven, is de stuklijst alleen beschikbaar "
+"voor dit product."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_res_config_settings__active_draft
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_config_settings_versioning
 msgid "Keep re-editing BoM active"
-msgstr ""
+msgstr "Stuklijst in bewerking actief houden"
 
 #. module: mrp_bom_version
 #: model:mail.message.subtype,description:mrp_bom_version.mt_active
 #: model:mail.message.subtype,name:mrp_bom_version.mt_active
 msgid "MRP BoM Active"
-msgstr ""
+msgstr "Stuklijst actief"
 
 #. module: mrp_bom_version
 #: model:res.groups,name:mrp_bom_version.group_mrp_bom_version
 msgid "MRP BoM version"
-msgstr ""
+msgstr "Stuklijstversie"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__ready_to_produce
 msgid "Manufacturing Readiness"
-msgstr ""
+msgstr "Productiegereedheid"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
 msgid "New version"
-msgstr ""
+msgstr "Nieuwe versie"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__old_versions
 msgid "Old Versions"
-msgstr ""
+msgstr "Oude versies"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__picking_type_id
 msgid "Operation Type"
-msgstr ""
+msgstr "Bewerkingssoort"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__operation_ids
 msgid "Operations"
-msgstr ""
+msgstr "Bewerkingen"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__previous_bom_id
 msgid "Previous BoM"
-msgstr ""
+msgstr "Vorige stuklijst"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_tmpl_id
 msgid "Product"
-msgstr ""
+msgstr "Product"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_id
 msgid "Product Variant"
-msgstr ""
+msgstr "Productvariant"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_qty
 msgid "Quantity"
-msgstr ""
+msgstr "Hoeveelheid"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__code
 msgid "Reference"
-msgstr ""
+msgstr "Referentie"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Reeks"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__state
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_search_view
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_res_config_settings__group_mrp_bom_version
 msgid "The active state may be passed back to state draft"
-msgstr ""
+msgstr "De status Actief mag worden teruggezet naar de status Concept"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_qty
@@ -203,6 +217,9 @@ msgid ""
 "If the BOM contains operations, make sure the work center capacity is "
 "accurate."
 msgstr ""
+"Dit moet de kleinste hoeveelheid zijn waarin dit product kan worden "
+"geproduceerd. Als de stuklijst bewerkingen bevat, zorg er dan voor dat de "
+"capaciteit van de werkplek klopt."
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_res_config_settings__active_draft
@@ -210,28 +227,30 @@ msgid ""
 "This will allow you to define if those BoM passed back to draft are still "
 "activated or not"
 msgstr ""
+"Hiermee bepaal je of stuklijsten die zijn teruggezet naar concept nog actief "
+"blijven of niet"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__product_uom_id
 msgid "Unit of Measure"
-msgstr ""
+msgstr "Maateenheid"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__product_uom_id
 msgid ""
 "Unit of Measure (Unit of Measure) is the unit of measurement for the "
 "inventory control"
-msgstr ""
+msgstr "Maateenheid is de eenheid waarin de voorraad wordt bijgehouden"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,field_description:mrp_bom_version.field_mrp_bom__version
 msgid "Version"
-msgstr ""
+msgstr "Versie"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 msgid "Versions"
-msgstr ""
+msgstr "Versies"
 
 #. module: mrp_bom_version
 #: model:ir.model.fields,help:mrp_bom_version.field_mrp_bom__picking_type_id
@@ -241,6 +260,11 @@ msgid ""
 "operation type. That allows to define stock rules which trigger different "
 "manufacturing orders with different BoMs."
 msgstr ""
+"Als een verwerving een ‘produceren’-route heeft met een ingestelde "
+"bewerkingssoort, probeert Odoo een productieorder voor dat product aan te "
+"maken met een stuklijst van dezelfde bewerkingssoort. Zo kun je "
+"voorraadregels definiëren die verschillende productieorders met "
+"verschillende stuklijsten starten."
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
@@ -248,12 +272,15 @@ msgid ""
 "YYou will activate the BoM, then you won't be able to edit it after this. "
 "Are you sure you want to proceed?"
 msgstr ""
+"Je gaat de stuklijst activeren; daarna kun je hem niet meer bewerken. Weet "
+"je zeker dat je wilt doorgaan?"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
 msgid "You are going to create a new version of this BoM. Are you sure?"
 msgstr ""
+"Je gaat een nieuwe versie van deze stuklijst aanmaken. Weet je het zeker?"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_form_view
@@ -262,6 +289,9 @@ msgid ""
 "You are going to historize an BoM. Doing, not be able to unlock it unless "
 "you make a copy. Are you sure you want to proceed?"
 msgstr ""
+"Je gaat een stuklijst historisch maken. Daarna kun je hem niet meer "
+"ontgrendelen, tenzij je er een kopie van maakt. Weet je zeker dat je wilt "
+"doorgaan?"
 
 #. module: mrp_bom_version
 #: model_terms:ir.ui.view,arch_db:mrp_bom_version.mrp_bom_version_tree_view
@@ -269,6 +299,8 @@ msgid ""
 "You will activate the BoM, then you won't be able to edit it after this. Are "
 "you sure you want to proceed?"
 msgstr ""
+"Je gaat de stuklijst activeren; daarna kun je hem niet meer bewerken. Weet "
+"je zeker dat je wilt doorgaan?"
 
 #~ msgid "State"
 #~ msgstr "Staat/Provincie"

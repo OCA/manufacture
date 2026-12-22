@@ -1,0 +1,349 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_lot_number_propagation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/product_template.py:0
+#, fuzzy
+msgid ""
+"A BoM propagating serial numbers requires this product to be tracked as "
+"such."
+msgstr ""
+"Unha LdM que propague números de serie require que este produto se rastree "
+"como tal."
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,help:mrp_lot_number_propagation.field_mrp_bom__lot_number_propagation
+#, fuzzy
+msgid ""
+"Allow to propagate the lot/serial number from a component to the finished "
+"product."
+msgstr ""
+"Permite propagar o número de lote/serie dun compoñente ao produto acabado."
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/wizard/mrp_batch_produce.py:0
+#, fuzzy
+msgid ""
+"As the product being produced is set to propagate lot number from component "
+"%s, please make sure you define the same lot number between finished product"
+" and propagating component."
+msgstr ""
+"Dado que o produto en produción está configurado para propagar o número de "
+"lote do compoñente %s, asegúrese de definir o mesmo número de lote entre o "
+"produto terminado e o compoñente que propaga."
+
+#. module: mrp_lot_number_propagation
+#: model:ir.actions.act_window,name:mrp_lot_number_propagation.action_mrp_batch_produce_propagate
+#, fuzzy
+msgid "Batch Production with propagation"
+msgstr "Produción en lote con propagación"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_mrp_batch_produce_propagate
+#, fuzzy
+msgid "Batch production with lot number propagation"
+msgstr "Produción en lote con propagación do número de lote"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_mrp_bom
+#, fuzzy
+msgid "Bill of Material"
+msgstr "Lista de materiais"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_production.py:0
+#, fuzzy
+msgid ""
+"Bill of material is marked for lot number propagation, but there are "
+"multiple components propagating lot number. Please check BOM configuration."
+msgstr ""
+"A lista de materiais está marcada para a propagación do número de lote, pero "
+"hai varios compoñentes que propagan o número de lote. Comprobe a "
+"configuración da lista de materiais."
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_production.py:0
+#, fuzzy
+msgid ""
+"Bill of material is marked for lot number propagation, but there are no "
+"components propagating lot number. Please check BOM configuration."
+msgstr ""
+"A lista de materiais está marcada para a propagación do número de lote, pero "
+"non hai compoñentes que propaguen o número de lote. Comprobe a configuración "
+"da lista de materiais."
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/wizard/mrp_batch_produce_propagate.py:0
+#, fuzzy
+msgid ""
+"Cannot mass produce without any propagating component line having serial "
+"number defined."
+msgstr ""
+"Non se pode producir en masa sen que ningunha liña de compoñente propagador "
+"teña definido un número de serie."
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__create_uid
+#, fuzzy
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__create_date
+#, fuzzy
+msgid "Created on"
+msgstr "Creado o"
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.view_mrp_batch_produce_propagate_form
+#, fuzzy
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_bom__display_lot_number_propagation
+#, fuzzy
+msgid "Display Lot Number Propagation"
+msgstr "Mostrar propagación do número de lote"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__display_name
+#, fuzzy
+msgid "Display Name"
+msgstr "Nome para mostrar"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_bom_line__display_propagate_lot_number
+#, fuzzy
+msgid "Display Propagate Lot Number"
+msgstr "Mostrar propagar o número de lote"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__id
+#, fuzzy
+msgid "ID"
+msgstr "ID"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce__is_lot_number_propagated
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_production__is_lot_number_propagated
+#, fuzzy
+msgid "Is Lot Number Propagated"
+msgstr "É o número de lote propagado"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__write_uid
+#, fuzzy
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__write_date
+#, fuzzy
+msgid "Last Updated on"
+msgstr "Última actualización o"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_bom__lot_number_propagation
+#, fuzzy
+msgid "Lot Number Propagation"
+msgstr "Propagación do número de lote"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce__lot_number_propagation_alert_msg
+#, fuzzy
+msgid "Lot Number Propagation Alert Msg"
+msgstr "Mensaxe de alerta de propagación do número de lote"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/wizard/mrp_batch_produce.py:0
+#, fuzzy
+msgid ""
+"Lot number must be the same between finished product %s and component %s"
+msgstr ""
+"O número de lote debe ser o mesmo entre o produto terminado %s e o "
+"compoñente %s"
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.mrp_production_form_view
+#, fuzzy
+msgid "Lot/Serial Number"
+msgstr "Número de lote/serie"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_production.py:0
+#, fuzzy
+msgid ""
+"Lot/Serial number %s already exists and has been used. Unable to propagate "
+"it."
+msgstr ""
+"O número de lote/serie %s xa existe e foi utilizado. Non se puido propagar."
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_production.py:0
+#, fuzzy
+msgid ""
+"Lot/Serial number is propagated from a component, you are not allowed to "
+"change it."
+msgstr ""
+"O número de lote/serie propágase desde un compoñente, non está autorizado a "
+"modificalo."
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,help:mrp_lot_number_propagation.field_mrp_batch_produce__is_lot_number_propagated
+#: model:ir.model.fields,help:mrp_lot_number_propagation.field_mrp_production__is_lot_number_propagated
+#, fuzzy
+msgid ""
+"Lot/serial number is propagated from a component to the finished product."
+msgstr "O número de lote/serie propágase dun compoñente ao produto acabado."
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_mrp_production
+#, fuzzy
+msgid "Manufacturing Order"
+msgstr "Orde de fabricación"
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.view_mrp_batch_produce_propagate_form
+#, fuzzy
+msgid "Mass Produce"
+msgstr "Producir en masa"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_bom_line.py:0
+#, fuzzy
+msgid ""
+"Only components tracked by serial number can propagate its lot/serial number"
+" to the finished product."
+msgstr ""
+"Só os compoñentes rastrexados por número de serie poden propagar o seu "
+"número de lote/serie ao produto acabado."
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.view_mrp_batch_produce_propagate_form
+#, fuzzy
+msgid "Prepare MOs"
+msgstr "Preparar OFs"
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.view_mrp_batch_produce_propagate_form
+#, fuzzy
+msgid "Produce"
+msgstr "Producir"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_mrp_batch_produce
+#, fuzzy
+msgid "Produce a batch of production order"
+msgstr "Producir un lote de orde de fabricación"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_product_template
+#, fuzzy
+msgid "Product"
+msgstr "Produto"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_product_product
+#, fuzzy
+msgid "Product Variant"
+msgstr "Variante de produto"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_batch_produce_propagate__production_ids
+#, fuzzy
+msgid "Production"
+msgstr "Produción"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_bom_line__propagate_lot_number
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_stock_move__propagate_lot_number
+#, fuzzy
+msgid "Propagate Lot Number"
+msgstr "Propagar o número de lote"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,field_description:mrp_lot_number_propagation.field_mrp_production__propagated_lot_producing
+#, fuzzy
+msgid "Propagated Lot Producing"
+msgstr "Produción de lotes propagados"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model,name:mrp_lot_number_propagation.model_stock_move
+#, fuzzy
+msgid "Stock Move"
+msgstr "Movemento de existencias"
+
+#. module: mrp_lot_number_propagation
+#: model:ir.model.fields,help:mrp_lot_number_propagation.field_mrp_production__propagated_lot_producing
+#, fuzzy
+msgid ""
+"The BoM used on this manufacturing order is set to propagate lot number from"
+" one of its components. The value will be computed once the corresponding "
+"component is selected."
+msgstr ""
+"A lista de materiais utilizada nesta orde de fabricación está configurada "
+"para propagar o número de lote desde un dos seus compoñentes. O valor "
+"calcularase unha vez seleccionado o compoñente correspondente."
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/product_template.py:0
+#, fuzzy
+msgid ""
+"This component is configured to propagate its serial number in the following"
+" Bill of Materials: %s"
+msgstr ""
+"Este compoñente está configurado para propagar o seu número de serie nas "
+"seguintes listas de materiais: %s"
+
+#. module: mrp_lot_number_propagation
+#. odoo-python
+#: code:addons/mrp_lot_number_propagation/models/mrp_bom.py:0
+#, fuzzy
+msgid ""
+"With 'Lot Number Propagation' enabled, a line has to be configured with the "
+"'Propagate Lot Number' option."
+msgstr ""
+"Coa \"Propagación do número de lote\" activada, debe configurarse unha liña "
+"coa opción \"Propagar o número de lote\"."
+
+#. module: mrp_lot_number_propagation
+#: model_terms:ir.ui.view,arch_db:mrp_lot_number_propagation.view_mrp_batch_produce_propagate_form
+#, fuzzy
+msgid ""
+"You're about to mass produce manufacturing order with propagation of lot "
+"number."
+msgstr ""
+"Está a punto de producir en masa unha orde de fabricación con propagación do "
+"número de lote."

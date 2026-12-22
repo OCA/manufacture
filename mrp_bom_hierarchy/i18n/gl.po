@@ -1,0 +1,126 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_hierarchy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model,name:mrp_bom_hierarchy.model_mrp_bom
+#, fuzzy
+msgid "Bill of Material"
+msgstr "Lista de materiais"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model,name:mrp_bom_hierarchy.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.mrp_bom_hierarchy_tree_view
+#, fuzzy
+msgid "Child BoMs"
+msgstr "LdMs fillas"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom__child_bom_ids
+#, fuzzy
+msgid "Child Bom"
+msgstr "LdM filla"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.view_mrp_bom_filter
+#, fuzzy
+msgid "Has child BoMs"
+msgstr "Ten LdMs fillas"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom__has_child
+#, fuzzy
+msgid "Has components"
+msgstr "Ten compoñentes"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.view_mrp_bom_filter
+#, fuzzy
+msgid "Has parent BoMs"
+msgstr "Ten LdMs pai"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom_line__has_bom
+#, fuzzy
+msgid "Has sub BoM"
+msgstr "Ten sub-LdM"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom__has_parent
+#, fuzzy
+msgid "Is component"
+msgstr "É compoñente"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.mrp_bom_hierarchy_tree_view
+#, fuzzy
+msgid "Parent BoMs"
+msgstr "LdMs pai"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom__parent_bom_ids
+#, fuzzy
+msgid "Parent Bom"
+msgstr "LdM pai"
+
+#. module: mrp_bom_hierarchy
+#: model:ir.model.fields,field_description:mrp_bom_hierarchy.field_mrp_bom__product_has_other_bom
+#, fuzzy
+msgid "Product has other BoMs"
+msgstr "O produto ten outras LdMs"
+
+#. module: mrp_bom_hierarchy
+#. odoo-python
+#: code:addons/mrp_bom_hierarchy/model/mrp_bom.py:0
+#, fuzzy
+msgid "This operator is not supported"
+msgstr "Este operador non é compatible"
+
+#. module: mrp_bom_hierarchy
+#. odoo-python
+#: code:addons/mrp_bom_hierarchy/model/mrp_bom.py:0
+#, fuzzy
+msgid "Value should be True or False (not %s)"
+msgstr "O valor debe ser True ou False (non %s)"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.mrp_bom_form_view
+#, fuzzy
+msgid "View product's BoM"
+msgstr "Ver a lista de materiais do produto"
+
+#. module: mrp_bom_hierarchy
+#: model_terms:ir.ui.view,arch_db:mrp_bom_hierarchy.mrp_bom_hierarchy_tree_view
+#, fuzzy
+msgid "View product's other BoMs"
+msgstr "Ver outras listas de materiais do produto"
+
+#. module: mrp_bom_hierarchy
+#. odoo-python
+#: code:addons/mrp_bom_hierarchy/model/mrp_bom_line.py:0
+#, fuzzy
+msgid ""
+"You should provide either a product or a product template to search a BoM "
+"Line"
+msgstr ""
+"Debe proporcionar un produto ou un modelo de produto para buscar unha liña "
+"da lista de materiais"

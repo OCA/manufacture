@@ -1,0 +1,54 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_multi_level_consume_safety_stock
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model,name:mrp_multi_level_consume_safety_stock.model_mrp_area
+#, fuzzy
+msgid "MRP Area"
+msgstr "Área MRP"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model,name:mrp_multi_level_consume_safety_stock.model_mrp_multi_level
+#, fuzzy
+msgid "Multi Level MRP"
+msgstr "MRP multinivel"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model,name:mrp_multi_level_consume_safety_stock.model_product_mrp_area
+#, fuzzy
+msgid "Product MRP Area"
+msgstr "Área MRP"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model.fields,field_description:mrp_multi_level_consume_safety_stock.field_mrp_area__safety_stock_target_date
+#: model:ir.model.fields,field_description:mrp_multi_level_consume_safety_stock.field_product_mrp_area__safety_stock_target_date
+#, fuzzy
+msgid "Safety stock lead date"
+msgstr "Data de anticipación das existencias de seguridade"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model.fields,help:mrp_multi_level_consume_safety_stock.field_product_mrp_area__safety_stock_target_date
+#, fuzzy
+msgid "The date when we can restart supplying for this product"
+msgstr "A data na que podemos reiniciar a subministración deste produto"
+
+#. module: mrp_multi_level_consume_safety_stock
+#: model:ir.model.fields,help:mrp_multi_level_consume_safety_stock.field_mrp_area__safety_stock_target_date
+#, fuzzy
+msgid "We will start rebuilding safety stock on that date"
+msgstr "Nesa data comezaremos a reconstruír as existencias de seguridade"

@@ -1,0 +1,80 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_line_net_qty
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model,name:mrp_bom_line_net_qty.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model.fields,field_description:mrp_bom_line_net_qty.field_mrp_bom_line__diff_product_qty_gross_net
+#, fuzzy
+msgid "Diff Product Qty Gross Net"
+msgstr "Diferenza de cantidade bruta/neta"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model.fields,field_description:mrp_bom_line_net_qty.field_mrp_bom_line__loss_percentage
+#, fuzzy
+msgid "Loss %"
+msgstr "% de perda"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model.fields,field_description:mrp_bom_line_net_qty.field_mrp_bom_line__product_qty_net
+#, fuzzy
+msgid "Net quantity"
+msgstr "Cantidade neta"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model.fields,help:mrp_bom_line_net_qty.field_mrp_bom_line__loss_percentage
+#, fuzzy
+msgid "Percentage loss during process"
+msgstr "Porcentaxe de perda durante o proceso"
+
+#. module: mrp_bom_line_net_qty
+#: model:ir.model.fields,help:mrp_bom_line_net_qty.field_mrp_bom_line__product_qty_net
+#, fuzzy
+msgid "Quantity after process"
+msgstr "Cantidade despois do proceso"
+
+#. module: mrp_bom_line_net_qty
+#. odoo-python
+#: code:addons/mrp_bom_line_net_qty/models/mrp_bom_line.py:0
+#, fuzzy
+msgid ""
+"Setting gross quantity with 100% loss makes no sense.\n"
+"Change this value."
+msgstr ""
+"Fixar a cantidade bruta cun 100% de perda non ten sentido.\n"
+"Cambie este valor."
+
+#. module: mrp_bom_line_net_qty
+#: model_terms:ir.ui.view,arch_db:mrp_bom_line_net_qty.view_mrp_bom_form
+#, fuzzy
+msgid ""
+"This will set product gross quantity with net quantity and loss percentage"
+msgstr ""
+"Calcula a cantidade bruta a partir da cantidade neta e da porcentaxe de perda"
+
+#. module: mrp_bom_line_net_qty
+#: model_terms:ir.ui.view,arch_db:mrp_bom_line_net_qty.view_mrp_bom_form
+#, fuzzy
+msgid ""
+"This will set product net quantity with gross quantity and loss percentage"
+msgstr ""
+"Calcula a cantidade neta a partir da cantidade bruta e da porcentaxe de perda"

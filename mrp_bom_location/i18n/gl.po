@@ -1,0 +1,52 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_location
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_bom_location
+#: model:ir.model,name:mrp_bom_location.model_report_mrp_report_bom_structure
+#, fuzzy
+msgid "BOM Overview Report"
+msgstr "Informe de resumo da LdM"
+
+#. module: mrp_bom_location
+#: model:ir.model,name:mrp_bom_location.model_mrp_bom
+#, fuzzy
+msgid "Bill of Material"
+msgstr "Lista de materiais"
+
+#. module: mrp_bom_location
+#: model:ir.model,name:mrp_bom_location.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_bom_location
+#. odoo-javascript
+#: code:addons/mrp_bom_location/static/src/xml/mrp_bom_overview_location.xml:0
+#: model:ir.model.fields,field_description:mrp_bom_location.field_mrp_bom__location_id
+#: model:ir.model.fields,field_description:mrp_bom_location.field_mrp_bom_line__location_id
+#: model_terms:ir.ui.view,arch_db:mrp_bom_location.report_mrpbomstructure_location
+#: model_terms:ir.ui.view,arch_db:mrp_bom_location.view_mrp_bom_filter
+#, fuzzy
+msgid "Location"
+msgstr "Localización"
+
+#. module: mrp_bom_location
+#: model_terms:ir.ui.view,arch_db:mrp_bom_location.report_mrpbomstructure_location
+#, fuzzy
+msgid "Location of the product"
+msgstr "Localización do produto"

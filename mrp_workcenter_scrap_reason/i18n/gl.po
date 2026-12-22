@@ -1,0 +1,57 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_workcenter_scrap_reason
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_workcenter_scrap_reason
+#: model:ir.model.fields,field_description:mrp_workcenter_scrap_reason.field_scrap_reason_code__mrp_workcenter_ids
+#, fuzzy
+msgid "Allowed Work Centers"
+msgstr "Centros de traballo permitidos"
+
+#. module: mrp_workcenter_scrap_reason
+#: model:ir.model.fields,help:mrp_workcenter_scrap_reason.field_scrap_reason_code__mrp_workcenter_ids
+#, fuzzy
+msgid ""
+"Indicate the work centers that can use this reason code when doing a scrap. "
+"If left empy, this reason code can be used with any work center."
+msgstr ""
+"Indique os centros de traballo que poden usar este código de motivo ao facer "
+"un refugallo. Se se deixa baleiro, este código de motivo pódese usar con "
+"calquera centro de traballo."
+
+#. module: mrp_workcenter_scrap_reason
+#: model:ir.model,name:mrp_workcenter_scrap_reason.model_scrap_reason_code
+#, fuzzy
+msgid "Reason Code"
+msgstr "Código de motivo"
+
+#. module: mrp_workcenter_scrap_reason
+#: model:ir.model,name:mrp_workcenter_scrap_reason.model_stock_scrap
+#, fuzzy
+msgid "Scrap"
+msgstr "Refugar"
+
+#. module: mrp_workcenter_scrap_reason
+#. odoo-python
+#: code:addons/mrp_workcenter_scrap_reason/models/stock_scrap.py:0
+#, fuzzy
+msgid ""
+"The selected reason code is not allowed for this product category or work "
+"center"
+msgstr ""
+"O código de motivo seleccionado non está permitido para esta categoría de "
+"produto ou centro de traballo"

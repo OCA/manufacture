@@ -1,0 +1,243 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_bom_tracking
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
+#, fuzzy
+msgid "-&gt;"
+msgstr "-&gt;"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template_2
+#, fuzzy
+msgid ""
+":\n"
+"                New component<br/>"
+msgstr ""
+":\n"
+"                                    Novo compoñente<br/>"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template_2
+#, fuzzy
+msgid ""
+":\n"
+"                Removed component<br/>"
+msgstr ""
+":\n"
+"                Compoñente eliminado<br/>"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template
+#, fuzzy
+msgid ""
+"<br/>\n"
+"                    Product Unit of Measure:"
+msgstr ""
+"<br/>\n"
+"                    Unidade de medida do produto:"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
+#, fuzzy
+msgid "<strong>The component details have been updated.</strong>"
+msgstr "<strong>Actualizáronse os detalles do compoñente.</strong>"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template_2
+#, fuzzy
+msgid "<strong>The components have changed.</strong>"
+msgstr "<strong>Os compoñentes cambiaron.</strong>"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__produce_delay
+#, fuzzy
+msgid ""
+"Average lead time in days to manufacture this product. In the case of multi-"
+"level BOM, the manufacturing lead times of the components will be added. In "
+"case the product is subcontracted, this can be used to determine the date at"
+" which components should be sent to the subcontractor."
+msgstr ""
+"Tempo medio de entrega en días para fabricar este produto. No caso dunha "
+"lista de materiais de varios niveis engadiranse os prazos de fabricación dos "
+"compoñentes. Se o produto se subcontrata, isto pode utilizarse para "
+"determinar a data na que debe enviar os produtos ao subcontratista."
+
+#. module: mrp_bom_tracking
+#: model:ir.model,name:mrp_bom_tracking.model_mrp_bom
+#, fuzzy
+msgid "Bill of Material"
+msgstr "Lista de materiais"
+
+#. module: mrp_bom_tracking
+#: model:ir.model,name:mrp_bom_tracking.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__type
+#, fuzzy
+msgid "BoM Type"
+msgstr "Tipo de LdM"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
+#, fuzzy
+msgid "Consumed in Operation:"
+msgstr "Consumido na operación:"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__days_to_prepare_mo
+#, fuzzy
+msgid ""
+"Create and confirm Manufacturing Orders this many days in advance, to have enough time to replenish components or manufacture semi-finished products.\n"
+"Note that security lead times will also be considered when appropriate."
+msgstr ""
+"Cree e confirme ordes de fabricación con estes días de antelación, para ter "
+"tempo suficiente para repoñer compoñentes ou fabricar produtos "
+"semielaborados.\n"
+"Teña en conta que os prazos de seguridade tamén se considerarán cando sexa "
+"adecuado."
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__days_to_prepare_mo
+#, fuzzy
+msgid "Days to prepare Manufacturing Order"
+msgstr "Días para preparar a orde de fabricación"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__consumption
+#, fuzzy
+msgid ""
+"Defines if you can consume more or less components than the quantity defined on the BoM:\n"
+"  * Allowed: allowed for all manufacturing users.\n"
+"  * Allowed with warning: allowed for all manufacturing users with summary of consumption differences when closing the manufacturing order.\n"
+"  Note that in the case of component Highlight Consumption, where consumption is registered manually exclusively, consumption warnings will still be issued when appropriate also.\n"
+"  * Blocked: only a manager can close a manufacturing order when the BoM consumption is not respected."
+msgstr ""
+"Define si pode consumir máis ou menos compoñentes que a cantidade que se "
+"definiu na LdM:\n"
+"  * Permitido: permítese para todos os usuarios de fabricación.\n"
+"  * Permitido con advertencia: permítese para todos os usuarios de "
+"fabricación cun resumo das diferenzas de consumo ao pechar a orde de "
+"fabricación.\n"
+"  Teña en conta que no caso de “Destacar consumo” do compoñente, no que o "
+"consumo se rexistra exclusivamente de forma manual, as advertencias de "
+"consumo emitiranse cando sexa adecuado.\n"
+"  * Bloqueado: só un administrador pode pechar unha orde de fabricación "
+"cando non se respecta o consumo da LdM."
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__consumption
+#, fuzzy
+msgid "Flexible Consumption"
+msgstr "Consumo flexible"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__product_id
+#, fuzzy
+msgid ""
+"If a product variant is defined the BOM is available only for this product."
+msgstr ""
+"Se se define unha variante de produto, a LdM só estará dispoñible para ese "
+"produto."
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__produce_delay
+#, fuzzy
+msgid "Manufacturing Lead Time"
+msgstr "Prazo de fabricación"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__ready_to_produce
+#, fuzzy
+msgid "Manufacturing Readiness"
+msgstr "Preparación para a fabricación"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__picking_type_id
+#, fuzzy
+msgid "Operation Type"
+msgstr "Tipo de operación"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__product_tmpl_id
+#, fuzzy
+msgid "Product"
+msgstr "Produto"
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_line_template
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template
+#, fuzzy
+msgid "Product Quantity:"
+msgstr "Cantidade de produtos:"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__product_id
+#, fuzzy
+msgid "Product Variant"
+msgstr "Variante de produto"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__product_qty
+#, fuzzy
+msgid "Quantity"
+msgstr "Cantidade"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,field_description:mrp_bom_tracking.field_mrp_bom__code
+#, fuzzy
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__product_qty
+#, fuzzy
+msgid ""
+"This should be the smallest quantity that this product can be produced in. "
+"If the BOM contains operations, make sure the work center capacity is "
+"accurate."
+msgstr ""
+"Esta debe ser a cantidade máis pequena que se pode producir deste produto. "
+"Se a LdM contén operacións, asegúrese de que a capacidade do centro de "
+"traballo sexa precisa."
+
+#. module: mrp_bom_tracking
+#: model:ir.model.fields,help:mrp_bom_tracking.field_mrp_bom__picking_type_id
+#, fuzzy
+msgid ""
+"When a procurement has a ‘produce’ route with a operation type set, it will "
+"try to create a Manufacturing Order for that product using a BoM of the same"
+" operation type. That allows to define stock rules which trigger different "
+"manufacturing orders with different BoMs."
+msgstr ""
+"Cando un abastecemento ten unha ruta de \"fabricación\" cun tipo de "
+"operación, tentará crear unha orde de fabricación para ese produto "
+"utilizando unha LdM do mesmo tipo de operación. Iso permite definir regras "
+"de almacén que desencadean diferentes ordes de fabricación con diferentes "
+"LdM."
+
+#. module: mrp_bom_tracking
+#: model_terms:ir.ui.view,arch_db:mrp_bom_tracking.track_bom_template
+#, fuzzy
+msgid "component<br/>"
+msgstr "compoñente<br/>"

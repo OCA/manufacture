@@ -1,0 +1,140 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mrp_package_propagation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"Language: gl\n"
+"PO-Revision-Date: 2026-12-15 20:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,help:mrp_package_propagation.field_mrp_bom__package_propagation
+#, fuzzy
+msgid ""
+"Allow to propagate the package from a component to the finished product."
+msgstr "Permiten propagar o paquete dun compoñente ao produto acabado."
+
+#. module: mrp_package_propagation
+#: model:ir.model,name:mrp_package_propagation.model_mrp_bom
+#, fuzzy
+msgid "Bill of Material"
+msgstr "Lista de materiais"
+
+#. module: mrp_package_propagation
+#: model:ir.model,name:mrp_package_propagation.model_mrp_bom_line
+#, fuzzy
+msgid "Bill of Material Line"
+msgstr "Liña de lista de materiais"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_bom__display_package_propagation
+#, fuzzy
+msgid "Display Package Propagation"
+msgstr "Mostrar propagación de paquetes"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_bom_line__display_propagate_package
+#, fuzzy
+msgid "Display Propagate Package"
+msgstr "Mostrar propagación do paquete"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_production__is_package_propagated
+#, fuzzy
+msgid "Is package propagated?"
+msgstr "Propágase o paquete?"
+
+#. module: mrp_package_propagation
+#: model:ir.model,name:mrp_package_propagation.model_mrp_production
+#, fuzzy
+msgid "Manufacturing Order"
+msgstr "Orde de fabricación"
+
+#. module: mrp_package_propagation
+#. odoo-python
+#: code:addons/mrp_package_propagation/models/mrp_bom_line.py:0
+#, fuzzy
+msgid "Only one component can propagate its package to the finished product."
+msgstr "Só un compoñente pode propagar o seu paquete ao produto acabado."
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_bom__package_propagation
+#, fuzzy
+msgid "Package Propagation"
+msgstr "Propagación de paquetes"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,help:mrp_package_propagation.field_mrp_production__is_package_propagated
+#, fuzzy
+msgid "Package is propagated from a component to the finished product."
+msgstr "O paquete propágase dun compoñente ao produto acabado."
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_bom_line__propagate_package
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_stock_move__propagate_package
+#, fuzzy
+msgid "Propagate Package"
+msgstr "Propagar paquete"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,field_description:mrp_package_propagation.field_mrp_production__propagated_package_id
+#, fuzzy
+msgid "Propagated package"
+msgstr "Paquete propagado"
+
+#. module: mrp_package_propagation
+#: model:ir.model,name:mrp_package_propagation.model_stock_move
+#, fuzzy
+msgid "Stock Move"
+msgstr "Movemento de existencias"
+
+#. module: mrp_package_propagation
+#. odoo-python
+#: code:addons/mrp_package_propagation/models/mrp_production.py:0
+#, fuzzy
+msgid ""
+"The BoM is propagating a package from one component.\n"
+"As such, the manufacturing order is forced to produce the same quantity than the BoM: %s %s"
+msgstr ""
+"A lista de materiais está propagando un paquete dun compoñente.\n"
+"Por iso, a orde de fabricación vese obrigada a producir a mesma cantidade "
+"que a LdM: %s %s"
+
+#. module: mrp_package_propagation
+#: model:ir.model.fields,help:mrp_package_propagation.field_mrp_production__propagated_package_id
+#, fuzzy
+msgid ""
+"The BoM used on this manufacturing order is set to propagate package from "
+"one of its components. The value will be computed once the corresponding "
+"component is selected."
+msgstr ""
+"A lista de materiais utilizada nesta orde de fabricación está configurada "
+"para propagar o paquete desde un dos seus compoñentes. O valor calcularase "
+"unha vez seleccionado o compoñente correspondente."
+
+#. module: mrp_package_propagation
+#. odoo-python
+#: code:addons/mrp_package_propagation/models/mrp_bom_line.py:0
+#, fuzzy
+msgid "The component propagating the package must consume 1 %s."
+msgstr "O compoñente que propaga o paquete debe consumir 1 %s."
+
+#. module: mrp_package_propagation
+#. odoo-python
+#: code:addons/mrp_package_propagation/models/mrp_bom.py:0
+#, fuzzy
+msgid ""
+"With 'Package Propagation' enabled, a line has to be configured with the "
+"'Propagate Package' option."
+msgstr ""
+"Coa \"Propagación de paquetes\" activada, hai que configurar unha liña coa "
+"opción \"Propagar paquete\"."

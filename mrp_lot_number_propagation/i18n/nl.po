@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: pthn-bs <piethein@boerschappen.nl>\n"
 "Language-Team: none\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"PO-Revision-Date: 2026-12-05 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: mrp_lot_number_propagation
 #. odoo-python
@@ -20,6 +22,8 @@ msgstr ""
 msgid ""
 "A BoM propagating serial numbers requires this product to be tracked as such."
 msgstr ""
+"Een stuklijst die serienummers doorgeeft vereist dat dit product ook op "
+"serienummer wordt gevolgd."
 
 #. module: mrp_lot_number_propagation
 #: model:ir.model.fields,help:mrp_lot_number_propagation.field_mrp_bom__lot_number_propagation
@@ -27,6 +31,8 @@ msgid ""
 "Allow to propagate the lot/serial number from a component to the finished "
 "product."
 msgstr ""
+"Hiermee kan het lot-/serienummer van een component worden doorgegeven aan "
+"het eindproduct."
 
 #. module: mrp_lot_number_propagation
 #. odoo-python
