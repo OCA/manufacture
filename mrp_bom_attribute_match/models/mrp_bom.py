@@ -250,8 +250,10 @@ class MrpBom(models.Model):
                 current_line, product, current_line.product_id
             )
             if component_template_product:
-                # need to set product_id temporary
-                current_line.product_id = component_template_product
+                if current_line.component_template_id:
+                    # need to set product_id temporary
+                    # sudo: users who only read BoM lines (MRP users) run explode() too
+                    current_line.sudo().product_id = component_template_product
             else:
                 # component_template_id is set, but no attribute value match.
                 continue
