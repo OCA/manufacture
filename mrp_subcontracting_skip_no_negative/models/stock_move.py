@@ -9,7 +9,10 @@ class StockMove(models.Model):
     _inherit = "stock.move"
 
     def _action_done(self, cancel_backorder=False):
-        moves_with_no_check = self.filtered(lambda x: x.is_subcontract)
+        # Split finished lines would meet the quant the receipt left negative
+        moves_with_no_check = self.filtered(
+            lambda x: x.is_subcontract or x.production_id._get_subcontract_move()
+        )
         return super(
             StockMove,
             self.with_context(skip_no_negative_move_ids=moves_with_no_check.ids),
