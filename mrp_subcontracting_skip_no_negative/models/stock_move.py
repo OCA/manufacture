@@ -67,6 +67,10 @@ class StockMove(models.Model):
                             location=location.complete_name,
                         )
                     )
+        # Each finished line only refills a part of the quant the receipt left negative
+        moves_with_no_check |= self.filtered(
+            lambda x: x.production_id._get_subcontract_move()
+        )
         return super(
             StockMove,
             self.with_context(skip_no_negative_move_ids=moves_with_no_check.ids),
