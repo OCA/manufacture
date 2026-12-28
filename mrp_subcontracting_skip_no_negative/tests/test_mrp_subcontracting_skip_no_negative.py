@@ -114,6 +114,28 @@ class TestMrpSubcontractingSkipNoNegative(BaseCommon):
         self.subcontracting_receipt.sudo().button_validate()
         self.assertEqual(self.subcontracting_receipt.state, "done")
 
+    def test_mrp_subcontracting_receipt_with_several_productions(self):
+        """Two receipt moves of the same product, each one with its production."""
+        self._create_stock_quant(self.comp1, 10)
+        self._create_stock_quant(self.comp2, 10)
+        receipt_move = self.subcontracting_receipt.move_ids
+        receipt_move.product_uom_qty = 4.0
+        # The different price keeps the moves apart, as two purchase lines do
+        receipt_move.copy({"product_uom_qty": 6.0, "price_unit": 5.0})
+        self.subcontracting_receipt.action_confirm()
+        self.assertEqual(len(self.subcontracting_receipt.move_ids), 2)
+        self.subcontracting_receipt.sudo().button_validate()
+        self.assertEqual(self.subcontracting_receipt.state, "done")
+        productions = self.subcontracting_receipt._get_subcontract_production()
+        self.assertEqual(sorted(productions.mapped("qty_produced")), [4.0, 6.0])
+        self.assertEqual(set(productions.mapped("state")), {"done"})
+        self.assertEqual(
+            self.env["stock.quant"]._get_available_quantity(
+                self.finished, self.subcontractor_location, allow_negative=True
+            ),
+            0.0,
+        )
+
     def test_mrp_subcontracting_allow_negative_stock(self):
         """If subcontractor location allows negative stock, receipt is allowed."""
         self.subcontractor_location.allow_negative_stock = True
