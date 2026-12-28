@@ -24,21 +24,6 @@ class MrpBom(models.Model):
         bom_line_ids = {}
         if "bom_line_ids" in values:
             for bom in self:
-                del_lines = []
-                for line in values["bom_line_ids"]:
-                    if line[0] == 2:
-                        del_lines.append(line[1])
-                if del_lines:
-                    message_body = template_env._render_template(
-                        "mrp_bom_tracking.track_bom_template",
-                        values={
-                            "lines": self.env["mrp.bom.line"].browse(del_lines),
-                            "mode": "Removed",
-                        },
-                    )
-                    bom.message_post(
-                        body=message_body, subtype_id=self.env.ref("mail.mt_note").id
-                    )
                 bom_line_ids[bom.id] = bom.bom_line_ids
         res = super().write(values)
         if "bom_line_ids" in values:
@@ -58,6 +43,19 @@ class MrpBom(models.Model):
 class MrpBomLine(models.Model):
     _inherit = "mrp.bom.line"
 
+    def unlink(self):
+        template_env = self.env["ir.ui.view"]
+        for bom in self.bom_id:
+            lines = self.filtered(lambda line, bom=bom: line.bom_id == bom)
+            message_body = template_env._render_template(
+                "mrp_bom_tracking.track_bom_template",
+                values={"lines": lines, "mode": "Removed"},
+            )
+            bom.message_post(
+                body=message_body, subtype_id=self.env.ref("mail.mt_note").id
+            )
+        return super().unlink()
+
     def write(self, values):
         template_env = self.env["ir.ui.view"]
         if "product_id" in values:
@@ -76,24 +74,29 @@ class MrpBomLine(models.Model):
         elif "product_qty" in values or "product_uom_id" in values:
             for bom_line in self:
                 bom = bom_line.bom_id
-                product_qty = values.get("product_qty") or bom_line.product_qty
-                product_uom_id = values.get("product_uom_id")
-                product_uom = None
-                if product_uom_id:
-                    product_uom = self.env["uom.uom"].browse(product_uom_id)
+                product_qty = (
+                    values["product_qty"]
+                    if "product_qty" in values
+                    else bom_line.product_qty
+                )
+                product_uom = bom_line.product_uom_id
+                if values.get("product_uom_id"):
+                    product_uom = (
+                        self.env["uom.uom"].browse(values["product_uom_id"])
+                        or product_uom
+                    )
                 # Catch and discard float write rounding errors
                 # when the qty has not even changed
-                if (
+                qty_changed = (
                     float_compare(
                         product_qty,
                         bom_line.product_qty,
-                        precision_rounding=bom_line.product_uom_id.rounding,
+                        precision_rounding=product_uom.rounding,
                     )
-                    == 0
-                    and not product_uom_id
-                ):
+                    != 0
+                )
+                if not qty_changed and product_uom == bom_line.product_uom_id:
                     continue
-                product_uom = product_uom or bom_line.product_uom_id
                 message_body = template_env._render_template(
                     "mrp_bom_tracking.track_bom_line_template",
                     values={
