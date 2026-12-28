@@ -1110,3 +1110,15 @@ class TestMrpMultiLevel(TestMrpMultiLevelCommon):
         wiz_form.save().make_procurement()
         mos = self.mo_obj.search([("product_id", "=", self.fp_1.id)])
         self.assertEqual(mos.product_qty, 50.0)
+
+    def test_35_last_successful_run_date(self):
+        """Only the areas included in the run get the date updated."""
+        areas = self.mrp_area | self.secondary_area
+        areas.last_successful_run_date = False
+        self.mrp_multi_level_wiz.create(
+            {"mrp_area_ids": [Command.set(self.secondary_area.ids)]}
+        ).run_mrp_multi_level()
+        self.assertTrue(self.secondary_area.last_successful_run_date)
+        self.assertFalse(self.mrp_area.last_successful_run_date)
+        self.mrp_multi_level_wiz.create({}).run_mrp_multi_level()
+        self.assertTrue(self.mrp_area.last_successful_run_date)

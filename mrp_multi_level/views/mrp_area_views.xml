@@ -11,6 +11,7 @@
                 <field name="company_id" groups="base.group_multi_company" />
                 <field name="location_id" />
                 <field name="calendar_id" />
+                <field name="last_successful_run_date" />
             </list>
         </field>
     </record>
@@ -44,6 +45,7 @@
                         </group>
                         <group name="settings">
                             <field name="calendar_id" />
+                            <field name="last_successful_run_date" />
                         </group>
                     </group>
                 </sheet>

@@ -27,6 +27,11 @@ class MrpArea(models.Model):
         string="Working Hours",
         related="warehouse_id.calendar_id",
     )
+    last_successful_run_date = fields.Datetime(
+        string="Last Successful Run",
+        readonly=True,
+        copy=False,
+    )
 
     @api.model
     def _datetime_to_date_tz(self, dt_to_convert=None):
