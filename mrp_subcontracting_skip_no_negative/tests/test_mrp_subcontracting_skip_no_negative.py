@@ -93,6 +93,32 @@ class TestMrpSubcontractingSkipNoNegative(TestMrpSubcontractingCommon):
         immediate_wizard_form.process()
         self.assertEqual(self.subcontracting_receipt.state, "done")
 
+    def test_mrp_subcontracting_receipt_with_several_productions(self):
+        """Two receipt moves of the same product, each one with its production."""
+        self._create_stock_quant(self.comp1, 10)
+        self._create_stock_quant(self.comp2, 10)
+        receipt_move = self.subcontracting_receipt.move_ids
+        receipt_move.product_uom_qty = 4
+        # The different price keeps the moves apart, as two purchase lines do
+        receipt_move.copy({"product_uom_qty": 6, "price_unit": 5})
+        self.subcontracting_receipt.action_confirm()
+        self.assertEqual(len(self.subcontracting_receipt.move_ids), 2)
+        for move in self.subcontracting_receipt.move_ids:
+            move.quantity_done = move.product_uom_qty
+        self.subcontracting_receipt.sudo().button_validate()
+        self.assertEqual(self.subcontracting_receipt.state, "done")
+        productions = self.subcontracting_receipt._get_subcontract_production()
+        self.assertEqual(sorted(productions.mapped("qty_produced")), [4, 6])
+        self.assertEqual(set(productions.mapped("state")), {"done"})
+        self.assertEqual(
+            self.env["stock.quant"]._get_available_quantity(
+                self.finished,
+                self.subcontractor_partner1.property_stock_subcontractor,
+                allow_negative=True,
+            ),
+            0,
+        )
+
     def test_mrp_subcontracting_with_normal_product(self):
         another_product = self.env["product.product"].create(
             {
