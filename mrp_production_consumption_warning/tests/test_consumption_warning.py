@@ -52,9 +52,8 @@ class TestManufacturingOrderConsumptionWarningMessage(TransactionCase):
         cls.mo_a = cls.env["mrp.production"].create(
             {
                 "product_id": cls.p_a.id,
-                "product_uom_id": cls.p_a.uom_id.id,
+                "uom_id": cls.p_a.uom_id.id,
                 "bom_id": cls.bom_a.id,
-                "consumption": "warning",
             }
         )
 
@@ -74,7 +73,7 @@ class TestManufacturingOrderConsumptionWarningMessage(TransactionCase):
                 "raw_material_production_id": self.mo_a.id,
                 "product_id": self.p_4.id,
                 "product_uom_qty": 1,
-                "product_uom": self.p_4.uom_id.id,
+                "uom_id": self.p_4.uom_id.id,
             }
         )
         # Remove a line in MO of product A
@@ -119,7 +118,7 @@ class TestManufacturingOrderConsumptionWarningMessage(TransactionCase):
                         {
                             "product_id": p_kg.id,
                             "product_qty": 500,
-                            "product_uom_id": uom_g.id,
+                            "uom_id": uom_g.id,
                         },
                     ),
                 ],
@@ -129,7 +128,7 @@ class TestManufacturingOrderConsumptionWarningMessage(TransactionCase):
             {"product_id": p_b.id, "bom_id": bom_b.id}
         )
         move = mo_b.move_raw_ids
-        move.write({"product_uom": uom_kg.id, "product_uom_qty": 0.5})
+        move.write({"uom_id": uom_kg.id, "product_uom_qty": 0.5})
         self.assertEqual(mo_b.consumption_warning_msg, "")
         move.product_uom_qty = 1.5
         self.assertIn(
@@ -137,3 +136,9 @@ class TestManufacturingOrderConsumptionWarningMessage(TransactionCase):
             "while the quantity of 0.50 kg (0.50 kg x 1.00 Units)",
             mo_b.consumption_warning_msg,
         )
+
+    def test_consumption_warning_message_without_bom(self):
+        mo = self.env["mrp.production"].create(
+            {"product_id": self.p_1.id, "bom_id": False}
+        )
+        self.assertEqual(mo.consumption_warning_msg, "")

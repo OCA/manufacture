@@ -13,16 +13,16 @@ class MrpProduction(models.Model):
 
     @api.depends(
         "product_qty",
-        "product_uom_id",
+        "uom_id",
         "bom_id",
         "bom_id.bom_line_ids",
         "bom_id.bom_line_ids.product_id",
         "bom_id.bom_line_ids.product_qty",
-        "bom_id.bom_line_ids.product_uom_id",
+        "bom_id.bom_line_ids.uom_id",
         "move_raw_ids",
         "move_raw_ids.product_id",
         "move_raw_ids.product_uom_qty",
-        "move_raw_ids.product_uom",
+        "move_raw_ids.uom_id",
     )
     def _compute_consumption_warning_msg(self):
         for rec in self:
@@ -59,7 +59,7 @@ class MrpProduction(models.Model):
                     qty_per_1=self._format_qty(qty_per_1),
                     uom=product.uom_id.name,
                     product_qty=self._format_qty(self.product_qty),
-                    product_uom=self.product_uom_id.name,
+                    product_uom=self.uom_id.name,
                 )
 
         for product in actual_qty_by_product:
@@ -95,7 +95,7 @@ class MrpProduction(models.Model):
         qty_by_product = defaultdict(float)
         for move_values in self._get_moves_raw_values():
             product = self.env["product.product"].browse(move_values["product_id"])
-            uom = self.env["uom.uom"].browse(move_values["product_uom"])
+            uom = self.env["uom.uom"].browse(move_values["uom_id"])
             qty_by_product[product] += uom._compute_quantity(
                 move_values["product_uom_qty"], product.uom_id, round=False
             )
@@ -104,7 +104,7 @@ class MrpProduction(models.Model):
     def _get_actual_qty_by_product(self):
         qty_by_product = defaultdict(float)
         for move in self.move_raw_ids:
-            qty_by_product[move.product_id] += move.product_uom._compute_quantity(
+            qty_by_product[move.product_id] += move.uom_id._compute_quantity(
                 move.product_uom_qty, move.product_id.uom_id, round=False
             )
         return qty_by_product
