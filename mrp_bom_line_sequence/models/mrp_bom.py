@@ -19,4 +19,8 @@ class MrpBom(models.Model):
                     line.sequence = sequence
 
     def copy(self, default=None):
-        return super(MrpBom, self.with_context(keep_line_sequence=True)).copy(default)
+        new_boms = super(MrpBom, self.with_context(keep_line_sequence=True)).copy(
+            default
+        )
+        # Do not leak the context to the lines added later to the copy
+        return new_boms.with_env(self.env)

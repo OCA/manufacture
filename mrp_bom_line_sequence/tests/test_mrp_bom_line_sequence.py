@@ -70,6 +70,22 @@ class TestMrpBomLineSequence(BaseCommon):
             ],
         )
 
+    def test_copy_then_add_line(self):
+        """A line added to the copy is numbered like in any other BoM."""
+        new_bom = self.bom.copy()
+        new_bom.write(
+            {
+                "bom_line_ids": [
+                    Command.create(
+                        {"product_id": self.components[0].id, "product_qty": 1}
+                    )
+                ]
+            }
+        )
+        self.assertEqual(
+            new_bom.bom_line_ids.sorted("sequence").mapped("sequence"), [1, 2, 3, 4]
+        )
+
     def test_edit_visible_sequence(self):
         line = self.bom.bom_line_ids[2]
         line.sequence2 = 0
